@@ -1,16 +1,12 @@
 using Godot;
 
-public partial class Metronome : Node
-{
+public partial class Metronome : Node {
 	private float _bpm;
 
-	[Export] public float Bpm
-	{
+	[Export] public float Bpm {
 		get { return _bpm; }
-		set
-		{
-			if (ClockTimer != null)
-			{
+		set {
+			if (ClockTimer != null) {
 				ClockTimer.WaitTime = 60 / Bpm;
 			}
 			_bpm = value;
@@ -23,13 +19,12 @@ public partial class Metronome : Node
 	[Export]
 	public AudioStreamPlayer SoundPlayer;
 
-	public override void _Ready()
-	{
+	public override void _Ready() {
 		ClockTimer.WaitTime = 60 / Bpm;
+		ClockTimer.Start();
 	}
 
-	public void OnBeat()
-	{
+	public void OnBeat() {
 		GD.Print("OnBeat");
 		SoundPlayer.Play();
 	}

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Ingredient" load_steps=6 format=3 uid="uid://y54rkbukcnkl"]
 
-[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://icon.svg" id="1_8n7nb"]
+[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://Textures/icon.svg" id="1_8n7nb"]
 [ext_resource type="Script" uid="uid://bpys83gu1ei1r" path="res://Resources/Preparations/Preparation.gd" id="2_ep3bl"]
 [ext_resource type="Resource" uid="uid://crxjhjc36l6d3" path="res://Resources/Preparations/fish_cut.tres" id="3_v57o2"]
 [ext_resource type="Resource" uid="uid://c41mccjanktkx" path="res://Resources/Preparations/tomato_cut.tres" id="4_ep3bl"]

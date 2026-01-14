@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://ggi6gm6lb5s1"]
+
+[ext_resource type="Script" uid="uid://bo2nb2o5x5nq0" path="res://Nodes/ingredient_item.gd" id="1_dqnwu"]
+[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://Textures/icon.svg" id="1_lvmq0"]
+
+[node name="IngredientItem" type="Panel" node_paths=PackedStringArray("texture_rect")]
+custom_minimum_size = Vector2(140, 140)
+script = ExtResource("1_dqnwu")
+texture_rect = NodePath("CenterContainer/TextureRect")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+texture = ExtResource("1_lvmq0")
+expand_mode = 2

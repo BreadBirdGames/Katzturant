@@ -1,4 +1,4 @@
-class_name IngredientItem extends Panel
+class_name IngredientItem extends Control
 
 @export var icon: Texture2D
 @export var texture_rect: TextureRect

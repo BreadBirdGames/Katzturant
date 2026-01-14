@@ -17,10 +17,10 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" parent="MainUI" instance=ExtResource("1_0xm2m")]
+[node name="Ingredients" parent="MainUI" instance=ExtResource("1_0xm2m")]
 layout_mode = 1
-offset_top = -180.0
+offset_top = -140.0
 offset_right = 640.0
-ingredients = Array[ExtResource("2_1bvp3")]([ExtResource("3_lquwl")])
+ingredients = Array[ExtResource("2_1bvp3")]([ExtResource("3_lquwl"), ExtResource("3_lquwl"), ExtResource("3_lquwl")])
 
 [node name="Metronome" parent="." instance=ExtResource("1_ig7tw")]

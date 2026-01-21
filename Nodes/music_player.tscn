@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjfjh11cs1ar5"]
+
+[ext_resource type="Script" uid="uid://dsfd73u5gsl18" path="res://Nodes/music_player.gd" id="1_3nkhx"]
+
+[node name="MusicPlayer" type="Node"]
+script = ExtResource("1_3nkhx")
+
+[node name="main_player" type="AudioStreamPlayer" parent="."]
+
+[node name="aud_player_1" type="AudioStreamPlayer" parent="."]
+
+[node name="aud_player_2" type="AudioStreamPlayer" parent="."]
+
+[node name="aud_player_3" type="AudioStreamPlayer" parent="."]
+
+[node name="aud_player_4" type="AudioStreamPlayer" parent="."]
+
+[node name="aud_player_5" type="AudioStreamPlayer" parent="."]

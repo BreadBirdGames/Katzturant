@@ -1,13 +1,24 @@
-[gd_scene load_steps=7 format=3 uid="uid://dxb06bo8l87mi"]
+[gd_scene load_steps=10 format=3 uid="uid://dxb06bo8l87mi"]
 
 [ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://Nodes/ingredients.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://20dy3hd0ud56" path="res://Nodes/conductor.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://Nodes/metronome.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://Resources/Ingredients/Ingredient.gd" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://Nodes/music_player.tscn" id="3_kek77"]
 [ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://Resources/Ingredients/fish.tres" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://Nodes/money_counter.tscn" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://Nodes/recipe_image.tscn" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://c2p8js8novem6" path="res://Nodes/button_caster.gd" id="8_5vw27"]
 
 [node name="Main" type="Node"]
+
+[node name="ButtonCaster" type="Node" parent="."]
+script = ExtResource("8_5vw27")
+
+[node name="Conductor" type="Node" parent="."]
+script = ExtResource("1_272bh")
+
+[node name="MusicPlayer" parent="." instance=ExtResource("3_kek77")]
 
 [node name="MainUI" type="Control" parent="."]
 layout_mode = 3
@@ -39,3 +50,6 @@ grow_horizontal = 0
 layout_mode = 0
 
 [node name="Metronome" parent="." instance=ExtResource("1_ig7tw")]
+
+[connection signal="button_clicked" from="ButtonCaster" to="Conductor" method="_on_button_clicked"]
+[connection signal="music_tick" from="MusicPlayer" to="Conductor" method="_on_music_player_music_tick"]

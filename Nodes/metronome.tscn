@@ -8,13 +8,9 @@ script = ExtResource("1_nnj2n")
 bpm = 120.0
 time_signature_number = 4
 time_signature_type = 4
-clock_timer = NodePath("Timer")
+clock_timer = NodePath("")
 sound_player = NodePath("AudioStreamPlayer")
-
-[node name="Timer" type="Timer" parent="."]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_4a1dx")
 bus = &"Metronome"
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

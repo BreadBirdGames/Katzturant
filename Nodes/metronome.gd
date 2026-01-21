@@ -11,8 +11,6 @@ signal beat
 @export_group("Components")
 @export var sound_player: AudioStreamPlayer
 
-var signature_counter: int = 0
-
 var beats_during_sec: float
 var last_beat: int
 var next_beat_pos: float
@@ -24,10 +22,10 @@ func _on_conductor_song_reset() -> void:
 
 func _process(_delta: float) -> void:
 	var pos = conductor.get_music_position()
-	print(pos, next_beat_pos)
 
 	if pos != -1 && pos >= next_beat_pos:
-		last_beat += 1
+		# WOW WHAT BARS ARE SPIT
+		last_beat = (last_beat + 1) % time_signature_number
 
 		play_sound()
 		beat.emit()
@@ -35,11 +33,9 @@ func _process(_delta: float) -> void:
 		next_beat_pos += beats_during_sec
 
 func play_sound() -> void:
-	signature_counter += 1
-	if signature_counter == time_signature_number:
+	if last_beat == 0:
 		sound_player.pitch_scale = 1.5
-		signature_counter = 0
 	else:
 		sound_player.pitch_scale = 1
-	
+
 	sound_player.play()

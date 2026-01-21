@@ -10,9 +10,9 @@ signal music_start
 @onready var aud_player_4: AudioStreamPlayer = $aud_player_4
 @onready var aud_player_5: AudioStreamPlayer = $aud_player_5
 
-func play(song: AudioStream):
+func play(song: AudioStream, offset: float = 0.0):
     main_player.stream = song
-    main_player.play()
+    main_player.play(offset)
     music_start.emit()
 
 func _process(_delta: float) -> void:

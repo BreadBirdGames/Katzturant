@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://y54rkbukcnkl"]
+
+[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://textures/icon.svg" id="1_8n7nb"]
+[ext_resource type="Script" uid="uid://bpys83gu1ei1r" path="res://resources/preparations/Preparation.gd" id="2_ep3bl"]
+[ext_resource type="Resource" uid="uid://crxjhjc36l6d3" path="res://resources/preparations/fish_cut.tres" id="3_v57o2"]
+[ext_resource type="Resource" uid="uid://c41mccjanktkx" path="res://resources/preparations/tomato_cut.tres" id="4_ep3bl"]
+[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://resources/ingredients/Ingredient.gd" id="4_jc83x"]
+
+[resource]
+script = ExtResource("4_jc83x")
+name = "Fish"
+icon = ExtResource("1_8n7nb")
+preparations = Array[ExtResource("2_ep3bl")]([ExtResource("3_v57o2"), ExtResource("4_ep3bl")])
+metadata/_custom_type_script = "uid://bbboq2o6naxjj"

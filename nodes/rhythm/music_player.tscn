@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cjfjh11cs1ar5"]
+
+[ext_resource type="Script" uid="uid://coweok1crplh" path="res://nodes/rhythm/MusicPlayer.cs" id="1_s6y3l"]
+
+[node name="MusicPlayer" type="Node" unique_id=1407059801 node_paths=PackedStringArray("mainPlayer")]
+script = ExtResource("1_s6y3l")
+mainPlayer = NodePath("main_player")
+
+[node name="main_player" type="AudioStreamPlayer" parent="." unique_id=105236874]

@@ -1,34 +1,26 @@
-[gd_scene load_steps=12 format=3 uid="uid://dxb06bo8l87mi"]
+[gd_scene format=3 uid="uid://dxb06bo8l87mi"]
 
-[ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://Nodes/ingredients.tscn" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://co8pu1wmf1j2i" path="res://Nodes/main.gd" id="1_4c57u"]
-[ext_resource type="Script" uid="uid://20dy3hd0ud56" path="res://Nodes/conductor.gd" id="1_272bh"]
-[ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://Nodes/metronome.tscn" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://Resources/Ingredients/Ingredient.gd" id="2_1bvp3"]
-[ext_resource type="AudioStream" uid="uid://cxsts03desqxx" path="res://Sound/Tracks/1812 Overture.mp3" id="2_efxa6"]
-[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://Nodes/music_player.tscn" id="3_kek77"]
-[ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://Resources/Ingredients/fish.tres" id="3_lquwl"]
-[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://Nodes/money_counter.tscn" id="4_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://Nodes/recipe_image.tscn" id="5_7mycd"]
-[ext_resource type="Script" uid="uid://c2p8js8novem6" path="res://Nodes/button_caster.gd" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://nodes/ingredients.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://resources/ingredients/Ingredient.gd" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="3_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="3_kek77"]
+[ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://resources/ingredients/fish.tres" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://nodes/recipe_image.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="9_vivmo"]
 
-[node name="Main" type="Node" node_paths=PackedStringArray("player")]
-script = ExtResource("1_4c57u")
-song = ExtResource("2_efxa6")
-player = NodePath("MusicPlayer")
+[node name="Main" type="Node" unique_id=2076886671]
 
-[node name="ButtonCaster" type="Node" parent="."]
-script = ExtResource("8_5vw27")
+[node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("3_efxa6")]
 
-[node name="Conductor" type="Node" parent="."]
-script = ExtResource("1_272bh")
+[node name="Metronome" parent="." unique_id=1138057391 instance=ExtResource("1_ig7tw")]
 
-[node name="MusicPlayer" parent="." instance=ExtResource("3_kek77")]
+[node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("3_kek77")]
 
-[node name="Metronome" parent="." node_paths=PackedStringArray("conductor") instance=ExtResource("1_ig7tw")]
-conductor = NodePath("../Conductor")
+[node name="Judge" parent="." unique_id=809713905 instance=ExtResource("9_vivmo")]
 
-[node name="MainUI" type="Control" parent="."]
+[node name="MainUI" type="Control" parent="." unique_id=388865197]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,13 +30,13 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Ingredients" parent="MainUI" instance=ExtResource("1_0xm2m")]
+[node name="Ingredients" parent="MainUI" unique_id=799164531 instance=ExtResource("1_0xm2m")]
 layout_mode = 1
 offset_top = -140.0
 offset_right = 640.0
 ingredients = Array[ExtResource("2_1bvp3")]([ExtResource("3_lquwl"), ExtResource("3_lquwl"), ExtResource("3_lquwl")])
 
-[node name="MoneyCounter" parent="MainUI" instance=ExtResource("4_lquwl")]
+[node name="MoneyCounter" parent="MainUI" unique_id=2002564352 instance=ExtResource("4_lquwl")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -54,10 +46,5 @@ offset_right = 0.0
 offset_bottom = 120.0
 grow_horizontal = 0
 
-[node name="RecipeImage" parent="MainUI" instance=ExtResource("5_7mycd")]
+[node name="RecipeImage" parent="MainUI" unique_id=79404606 instance=ExtResource("5_7mycd")]
 layout_mode = 0
-
-[connection signal="button_clicked" from="ButtonCaster" to="Conductor" method="_on_button_clicked"]
-[connection signal="song_reset" from="Conductor" to="Metronome" method="_on_conductor_song_reset"]
-[connection signal="music_start" from="MusicPlayer" to="Conductor" method="_on_music_player_music_start"]
-[connection signal="music_tick" from="MusicPlayer" to="Conductor" method="_on_music_player_music_tick"]

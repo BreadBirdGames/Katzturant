@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxsts03desqxx"
+path="res://.godot/imported/1812 Overture.mp3-78a4a7b5a9e656fea20efd152da2da1b.mp3str"
+
+[deps]
+
+source_file="res://sound/tracks/1812 Overture.mp3"
+dest_files=["res://.godot/imported/1812 Overture.mp3-78a4a7b5a9e656fea20efd152da2da1b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

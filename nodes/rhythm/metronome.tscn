@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://vnvlbwmmwem8"]
+
+[ext_resource type="Script" uid="uid://b5r2bqto8tqsx" path="res://nodes/rhythm/Metronome.cs" id="1_mrm6w"]
+[ext_resource type="AudioStream" uid="uid://vlwnqy7773jv" path="res://sound/effects/ding_01.ogg" id="2_4a1dx"]
+
+[node name="Metronome" type="Node" unique_id=1138057391]
+script = ExtResource("1_mrm6w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2100998122]
+stream = ExtResource("2_4a1dx")
+bus = &"Metronome"

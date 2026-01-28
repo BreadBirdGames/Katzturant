@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b8bqvk74t8y2u"]
+
+[ext_resource type="Script" uid="uid://cemnagf463thv" path="res://nodes/ingredients.gd" id="1_vpasa"]
+[ext_resource type="PackedScene" uid="uid://ggi6gm6lb5s1" path="res://nodes/ingredient_item.tscn" id="2_i02kg"]
+
+[node name="Ingredients" type="HBoxContainer" unique_id=1561521457]
+custom_minimum_size = Vector2(640, 140)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+script = ExtResource("1_vpasa")
+item_prefab = ExtResource("2_i02kg")

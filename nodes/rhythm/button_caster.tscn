@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgrd3d8fid3mo"]
+
+[ext_resource type="Script" uid="uid://dky7rpeaf0fhp" path="res://nodes/rhythm/ButtonCaster.cs" id="1_nvuny"]
+
+[node name="ButtonCaster" type="Node" unique_id=1189257490]
+script = ExtResource("1_nvuny")

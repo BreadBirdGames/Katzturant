@@ -1,3 +1,7 @@
 {
-    "godotTools.editorPath.godot4": "/run/user/1000/doc/6a1af272/Godot_v4.5.1-stable_linux.x86_64"
+    "godotTools.editorPath.godot4": "/home/frida/.local/share/godot/app_userdata/Godots/versions/Godot_v4_6-stable_linux_x86_64/Godot_v4.6-stable_linux.x86_64",
+    "[csharp]": {
+        "editor.maxTokenizationLineLength": 2500,
+        "editor.formatOnSave": true
+    }
 }

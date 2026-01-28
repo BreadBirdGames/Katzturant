@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bt71rbkwh6a8d"]
+
+[ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="1_cwf2y"]
+[ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
+[ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/referee.tscn" id="3_k1jr4"]
+[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
+[ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
+[ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://nodes/ingredients.tscn" id="6_bs8bs"]
+[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://resources/ingredients/Ingredient.gd" id="7_88wuv"]
+[ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://resources/ingredients/fish.tres" id="8_acu1m"]
+[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="9_87bic"]
+[ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://nodes/recipe_image.tscn" id="10_k1cyo"]
+
+[node name="Kitchen" type="Node" unique_id=825584526]
+
+[node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
+
+[node name="Metronome" parent="." unique_id=1138057391 instance=ExtResource("2_vpxcu")]
+
+[node name="Referee" parent="." unique_id=1732404170 instance=ExtResource("3_k1jr4")]
+
+[node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
+
+[node name="Judge" parent="." unique_id=809713905 instance=ExtResource("5_ktc20")]
+
+[node name="MainUI" type="Control" parent="." unique_id=89621424]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Ingredients" parent="MainUI" unique_id=1561521457 instance=ExtResource("6_bs8bs")]
+layout_mode = 1
+offset_top = -140.0
+offset_right = 640.0
+ingredients = Array[ExtResource("7_88wuv")]([ExtResource("8_acu1m"), ExtResource("8_acu1m"), ExtResource("8_acu1m")])
+
+[node name="MoneyCounter" parent="MainUI" unique_id=410375138 instance=ExtResource("9_87bic")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_right = 0.0
+offset_bottom = 120.0
+grow_horizontal = 0
+
+[node name="RecipeImage" parent="MainUI" unique_id=888167326 instance=ExtResource("10_k1cyo")]
+layout_mode = 0

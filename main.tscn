@@ -1,50 +1,7 @@
 [gd_scene format=3 uid="uid://dxb06bo8l87mi"]
 
-[ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://nodes/ingredients.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://resources/ingredients/Ingredient.gd" id="2_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="3_efxa6"]
-[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="3_kek77"]
-[ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://resources/ingredients/fish.tres" id="3_lquwl"]
-[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="4_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://nodes/recipe_image.tscn" id="5_7mycd"]
-[ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="9_vivmo"]
+[ext_resource type="Script" uid="uid://cft2tv67uslpa" path="res://scripts/Main.cs" id="1_ig7tw"]
 
 [node name="Main" type="Node" unique_id=2076886671]
-
-[node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("3_efxa6")]
-
-[node name="Metronome" parent="." unique_id=1138057391 instance=ExtResource("1_ig7tw")]
-
-[node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("3_kek77")]
-
-[node name="Judge" parent="." unique_id=809713905 instance=ExtResource("9_vivmo")]
-
-[node name="MainUI" type="Control" parent="." unique_id=388865197]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Ingredients" parent="MainUI" unique_id=799164531 instance=ExtResource("1_0xm2m")]
-layout_mode = 1
-offset_top = -140.0
-offset_right = 640.0
-ingredients = Array[ExtResource("2_1bvp3")]([ExtResource("3_lquwl"), ExtResource("3_lquwl"), ExtResource("3_lquwl")])
-
-[node name="MoneyCounter" parent="MainUI" unique_id=2002564352 instance=ExtResource("4_lquwl")]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -150.0
-offset_right = 0.0
-offset_bottom = 120.0
-grow_horizontal = 0
-
-[node name="RecipeImage" parent="MainUI" unique_id=79404606 instance=ExtResource("5_7mycd")]
-layout_mode = 0
+script = ExtResource("1_ig7tw")
+loadPath = "uid://cklimdfnjpcyf"

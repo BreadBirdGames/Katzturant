@@ -3,7 +3,7 @@ using System;
 
 public partial class Metronome : Node {
 	[Signal]
-	public delegate void BeatEventHandler();
+	public delegate void BeatEventHandler(float lastBeat);
 
 	[Export]
 	public float BPM {
@@ -19,6 +19,14 @@ public partial class Metronome : Node {
 	private float _lastBeat = 0;
 	private float _nextBeatPos;
 
+	private Referee referee;
+
+	public override void _Ready() {
+		base._Ready();
+
+		referee = Referee.Getinstance();
+	}
+
 	// Called on level start
 	public void Start() {
 		_nextBeatPos = _beatPerSec;
@@ -33,6 +41,17 @@ public partial class Metronome : Node {
 	public override void _Process(double delta) {
 		base._Process(delta);
 
+		if (referee == null) {
+			return;
+		}
 
+		float pos = referee.GetMusicPos();
+
+		if (pos > _nextBeatPos) {
+			_lastBeat = (_lastBeat + 1) % 4;
+			_nextBeatPos += _beatPerSec;
+
+			EmitSignal(SignalName.Beat, _lastBeat);
+		}
 	}
 }

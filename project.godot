@@ -21,8 +21,9 @@ config/icon="res://textures/icon.svg"
 
 [autoload]
 
-Settings="*uid://c0abcg2e35x5y"
 LoadingScreen="*uid://687ahorksabb"
+SettingsManager="*uid://bihtj2v7dk5m8"
+SettingsStore="*uid://cspja21gajm4k"
 
 [display]
 

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btk6h13m7pfbe"]
+
+[ext_resource type="Script" uid="uid://r3r2d0ybs30f" path="res://globals/LoadingManager.cs" id="1_x4fx8"]
+
+[node name="LoadingManager" type="Node" unique_id=1272586602]
+process_mode = 3
+script = ExtResource("1_x4fx8")

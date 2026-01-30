@@ -28,7 +28,7 @@ public partial class SettingsManager : Control {
 	public override void _Ready() {
 		instance = this; // This is to make sure there's only ever one instance and it's US!
 
-
+		Close();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

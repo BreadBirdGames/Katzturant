@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bihtj2v7dk5m8"]
 
-[ext_resource type="Script" uid="uid://c3h353qjuuov8" path="res://globals/SettingsManager.cs" id="1_6dmaq"]
+[ext_resource type="Script" uid="uid://c3h353qjuuov8" path="res://globals/SettingsManager.cs" id="1_1rg5l"]
 
 [node name="SettingsManager" type="Control" unique_id=1579596906 node_paths=PackedStringArray("settingsBackground")]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_6dmaq")
+script = ExtResource("1_1rg5l")
 settingsBackground = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1205345333]

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b3e5sv30hp2yo"]
+
+[ext_resource type="Script" uid="uid://cspja21gajm4k" path="res://globals/SettingsStore.cs" id="1_3sn25"]
+
+[node name="SettingsStore" type="Node" unique_id=1113917447]
+process_mode = 3
+script = ExtResource("1_3sn25")

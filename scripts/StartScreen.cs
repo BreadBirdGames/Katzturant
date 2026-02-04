@@ -11,5 +11,8 @@ public partial class StartScreen : Control {
 	public void _on_settings_button_pressed() {
 		SettingsManager.instance.Open();
 	}
+	public void _on_quit_button_pressed() {
+		GetTree().Quit();
+	}
 }
 

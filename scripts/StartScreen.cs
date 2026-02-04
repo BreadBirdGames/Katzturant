@@ -7,4 +7,9 @@ public partial class StartScreen : Control {
 	public void _on_start_button_pressed() {
 		LoadingScreen.Instance.LoadScene(loadPath);
 	}
+
+	public void _on_settings_button_pressed() {
+		SettingsManager.instance.Open();
+	}
 }
+

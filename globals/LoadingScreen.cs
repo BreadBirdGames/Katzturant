@@ -33,14 +33,14 @@ public partial class LoadingScreen : Control {
 	public void LoadScene(string target) {
 		GD.Print("starting ", target);
 		baloonLoadTime = true;
-		LoadingManager.Instance.InitiateSceneLoad(target);
+		LoadingManager.Instance.InitiateSceneLoad(target, this);
 		container.Show();
 	}
 
 	public void LoadScene(string target, Variant[] extra_data) {
 		GD.Print("starting ", target);
 		baloonLoadTime = true;
-		LoadingManager.Instance.InitiateSceneLoad(target);
+		LoadingManager.Instance.InitiateSceneLoad(target, this);
 		container.Show();
 	}
 
@@ -48,7 +48,7 @@ public partial class LoadingScreen : Control {
 	public void LoadScene(string target, bool loadTimeExtend) {
 		GD.Print("starting ", target);
 		baloonLoadTime = loadTimeExtend;
-		LoadingManager.Instance.InitiateSceneLoad(target);
+		LoadingManager.Instance.InitiateSceneLoad(target, this);
 		container.Show();
 	}
 
@@ -77,7 +77,7 @@ public partial class LoadingScreen : Control {
 
 	public void Finish() {
 		// Tell manager to finish
-		LoadingManager.Instance.Finish();
+		LoadingManager.Instance.Finish(this);
 
 		// Clear state
 		managerProgress = 0;

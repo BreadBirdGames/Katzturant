@@ -24,6 +24,7 @@ config/icon="res://textures/icon.svg"
 LoadingManager="*uid://btk6h13m7pfbe"
 SettingsStore="*uid://b3e5sv30hp2yo"
 LoadingScreen="*uid://687ahorksabb"
+BootScreen="*uid://no0cobdmxpx"
 SettingsManager="*uid://bihtj2v7dk5m8"
 
 [display]

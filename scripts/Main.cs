@@ -15,6 +15,6 @@ public partial class Main : Node {
 		root.SetPhysicsProcessInternal(false);
 
 		// Load into main menu scene
-		LoadingScreen.Instance.LoadScene(loadPath, false);
+		BootScreen.Instance.LoadScene(loadPath);
 	}
 }

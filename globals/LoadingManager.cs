@@ -24,6 +24,7 @@ public partial class LoadingManager : Node {
 	private string path = "";
 	private Node loadedNode;
 	private Variant[] extra_data;
+	private Node loader;
 
 	public override void _Ready() {
 		Instance = this; // Singleton pattern
@@ -33,13 +34,14 @@ public partial class LoadingManager : Node {
 		base._Ready();
 	}
 
-	public void InitiateSceneLoad(string target, Variant[] data) {
+	public void InitiateSceneLoad(string target, Node _loader, Variant[] data) {
 		extra_data = data;
-		InitiateSceneLoad(target);
+		InitiateSceneLoad(target, _loader);
 	}
 
-	public void InitiateSceneLoad(string target) {
+	public void InitiateSceneLoad(string target, Node _loader) {
 		GD.Print("Loading ", target);
+		loader = _loader;
 		path = target;
 
 		// Pause game
@@ -111,11 +113,15 @@ public partial class LoadingManager : Node {
 
 		// We no longer need it
 		loadedNode = null;
+		loader = null;
 
 		EmitSignal(SignalName.Failed, error);
 	}
 
-	public void Finish() {
+	public void Finish(Node _loader) {
+		// Only accept one loader at a time
+		if (_loader != loader) return;
+
 		GD.Print("Finished loading ", path);
 
 		// Unload previous scene by matching nodes to the nodes of init, excluding constant kill_nodes
@@ -135,6 +141,7 @@ public partial class LoadingManager : Node {
 		path = "";
 		loadedNode = null;
 		extra_data = null;
+		loader = null;
 
 		// Return to game
 		GetTree().Paused = false;

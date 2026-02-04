@@ -5,9 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/referee.tscn" id="3_k1jr4"]
 [ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
 [ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
-[ext_resource type="PackedScene" uid="uid://b8bqvk74t8y2u" path="res://nodes/ingredients.tscn" id="6_bs8bs"]
-[ext_resource type="Script" uid="uid://bbboq2o6naxjj" path="res://resources/ingredients/Ingredient.gd" id="7_88wuv"]
-[ext_resource type="Resource" uid="uid://y54rkbukcnkl" path="res://resources/ingredients/fish.tres" id="8_acu1m"]
 [ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="9_87bic"]
 [ext_resource type="PackedScene" uid="uid://cyexerpapx3wn" path="res://nodes/recipe_image.tscn" id="10_k1cyo"]
 
@@ -32,12 +29,6 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-
-[node name="Ingredients" parent="MainUI" unique_id=1561521457 instance=ExtResource("6_bs8bs")]
-layout_mode = 1
-offset_top = -140.0
-offset_right = 640.0
-ingredients = Array[ExtResource("7_88wuv")]([ExtResource("8_acu1m"), ExtResource("8_acu1m"), ExtResource("8_acu1m")])
 
 [node name="MoneyCounter" parent="MainUI" unique_id=410375138 instance=ExtResource("9_87bic")]
 layout_mode = 1

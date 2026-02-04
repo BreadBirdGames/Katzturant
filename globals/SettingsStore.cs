@@ -25,4 +25,5 @@ public partial class SettingsStore : Node {
 
     // Our settings
     public Difficulty difficulty;
+    public int errorMargin;
 }

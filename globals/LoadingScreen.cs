@@ -37,6 +37,13 @@ public partial class LoadingScreen : Control {
 		container.Show();
 	}
 
+	public void LoadScene(string target, Variant[] extra_data) {
+		GD.Print("starting ", target);
+		baloonLoadTime = true;
+		LoadingManager.Instance.InitiateSceneLoad(target);
+		container.Show();
+	}
+
 	// Begin load using manager and enable internal baloonLoadTime
 	public void LoadScene(string target, bool loadTimeExtend) {
 		GD.Print("starting ", target);

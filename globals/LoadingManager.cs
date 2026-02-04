@@ -23,6 +23,7 @@ public partial class LoadingManager : Node {
 
 	private string path = "";
 	private Node loadedNode;
+	private Variant[] extra_data;
 
 	public override void _Ready() {
 		Instance = this; // Singleton pattern
@@ -30,6 +31,11 @@ public partial class LoadingManager : Node {
 		init_nodes = GetTree().Root.GetChildren();
 
 		base._Ready();
+	}
+
+	public void InitiateSceneLoad(string target, Variant[] data) {
+		extra_data = data;
+		InitiateSceneLoad(target);
 	}
 
 	public void InitiateSceneLoad(string target) {
@@ -89,6 +95,13 @@ public partial class LoadingManager : Node {
 
 		loadedNode = resource.Instantiate();
 		GetTree().Root.AddChild(loadedNode);
+
+		// Extra data
+		if (extra_data != null) {
+			DataScene dataScene = (DataScene)loadedNode;
+			dataScene.Setup(extra_data);
+		}
+
 		EmitSignal(SignalName.Loaded);
 	}
 
@@ -121,6 +134,7 @@ public partial class LoadingManager : Node {
 		// Clear state
 		path = "";
 		loadedNode = null;
+		extra_data = null;
 
 		// Return to game
 		GetTree().Paused = false;

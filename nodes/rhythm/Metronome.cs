@@ -21,12 +21,6 @@ public partial class Metronome : Node {
 
 	private Referee referee;
 
-	public override void _Ready() {
-		base._Ready();
-
-		referee = Referee.Getinstance();
-	}
-
 	// Called on level start
 	public void Start() {
 		_nextBeatPos = _beatPerSec;
@@ -41,14 +35,14 @@ public partial class Metronome : Node {
 	public override void _Process(double delta) {
 		base._Process(delta);
 
-		if (referee == null) {
-			return;
-		}
+		referee = Referee.Getinstance();
+		GD.Print(referee);
+		Debug.Assert(referee == null, "No referee in Metronome");
 
 		float pos = referee.GetMusicPos();
 
 		if (pos > _nextBeatPos) {
-			_lastBeat = (_lastBeat + 1) % 4;
+			_lastBeat = (_lastBeat + 1) % 4; // For now we hardcode 4 time signature number
 			_nextBeatPos += _beatPerSec;
 
 			EmitSignal(SignalName.Beat, _lastBeat);

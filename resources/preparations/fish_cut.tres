@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Preparation" format=3 uid="uid://crxjhjc36l6d3"]
-
-[ext_resource type="Script" uid="uid://bpys83gu1ei1r" path="res://resources/preparations/Preparation.gd" id="1_utkp2"]
-
-[resource]
-script = ExtResource("1_utkp2")
-name = "Cut"
-beats = Array[int]([0, 1, 0, 1])
-metadata/_custom_type_script = "uid://bpys83gu1ei1r"

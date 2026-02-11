@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt71rbkwh6a8d"]
 
-[ext_resource type="Script" uid="uid://bctspg1meex6l" path="res://scripts/Kitchen.cs" id="1_58u3k"]
+[ext_resource type="Script" uid="uid://d3xbpfldjrdrp" path="res://scripts/Kitchen.cs" id="1_58u3k"]
 [ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="1_cwf2y"]
 [ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/referee.tscn" id="3_k1jr4"]
@@ -8,15 +8,18 @@
 [ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
 [ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="9_87bic"]
 
-[node name="Kitchen" type="Node" unique_id=825584526]
+[node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("referee")]
 script = ExtResource("1_58u3k")
+referee = NodePath("Referee")
 
 [node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
 
 [node name="Metronome" parent="." unique_id=1138057391 node_paths=PackedStringArray("referee") instance=ExtResource("2_vpxcu")]
 referee = NodePath("../Referee")
 
-[node name="Referee" parent="." unique_id=1732404170 instance=ExtResource("3_k1jr4")]
+[node name="Referee" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome") instance=ExtResource("3_k1jr4")]
+musicPlayer = NodePath("../MusicPlayer")
+metronome = NodePath("../Metronome")
 
 [node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
 
@@ -41,3 +44,5 @@ offset_left = -150.0
 offset_right = 0.0
 offset_bottom = 120.0
 grow_horizontal = 0
+
+[connection signal="Tick" from="MusicPlayer" to="Referee" method="_on_music_player_tick"]

@@ -1,7 +1,6 @@
 using Godot;
-using Godot.Collections;
 
 // The main game start code, more or less just relays stuff
 public partial class DataScene : Node {
-    public virtual void Setup(Variant[] data) { }
+    public virtual void Setup(Godot.Collections.Array<Variant> data) { }
 }

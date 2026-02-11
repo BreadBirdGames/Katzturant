@@ -23,7 +23,7 @@ public partial class LoadingManager : Node {
 
 	private string path = "";
 	private Node loadedNode;
-	private Variant[] extra_data;
+	private Godot.Collections.Array<Variant> extra_data;
 	private Node loader;
 
 	public override void _Ready() {
@@ -40,15 +40,12 @@ public partial class LoadingManager : Node {
 		base._Ready();
 	}
 
-	public void InitiateSceneLoad(string target, Node _loader, Variant[] data) {
+	public void InitiateSceneLoad(string target, Node _loader, Godot.Collections.Array<Variant> data) {
 		extra_data = data;
 		InitiateSceneLoad(target, _loader);
 	}
 
 	public void InitiateSceneLoad(string target, Node _loader) {
-		// To make sure it dosen't trigger extra data
-		extra_data = null;
-
 		GD.Print("Loading ", target);
 		loader = _loader;
 		path = target;
@@ -110,8 +107,9 @@ public partial class LoadingManager : Node {
 		// Extra data
 		if (extra_data != null) {
 			DataScene dataScene = (DataScene)loadedNode;
-			Debug.Assert(dataScene == null, "Load scene isn't DataScene despite getting passed value params");
+			Debug.Assert(dataScene != null, "Load scene isn't DataScene despite getting passed value params");
 
+			GD.Print("Passing extra data to data scene");
 			dataScene.Setup(extra_data);
 		}
 

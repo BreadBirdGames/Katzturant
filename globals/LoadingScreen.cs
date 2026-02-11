@@ -37,7 +37,7 @@ public partial class LoadingScreen : Control {
 		container.Show();
 	}
 
-	public void LoadScene(string target, Variant[] extra_data) {
+	public void LoadScene(string target, Godot.Collections.Array<Variant> extra_data) {
 		GD.Print("starting ", target, " with ", extra_data);
 		baloonLoadTime = true;
 		LoadingManager.Instance.InitiateSceneLoad(target, this, extra_data);

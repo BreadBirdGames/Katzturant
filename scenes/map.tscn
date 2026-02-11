@@ -170,7 +170,7 @@ theme_override_font_sizes/font_size = 100
 text = "Level X"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="ColorRect2/CenterContainer/Panel/VBoxContainer" unique_id=148494105]
+[node name="PlayButton" type="Button" parent="ColorRect2/CenterContainer/Panel/VBoxContainer" unique_id=148494105]
 layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "Play?"

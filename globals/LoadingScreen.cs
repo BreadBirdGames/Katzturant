@@ -38,9 +38,9 @@ public partial class LoadingScreen : Control {
 	}
 
 	public void LoadScene(string target, Variant[] extra_data) {
-		GD.Print("starting ", target);
+		GD.Print("starting ", target, " with ", extra_data);
 		baloonLoadTime = true;
-		LoadingManager.Instance.InitiateSceneLoad(target, this);
+		LoadingManager.Instance.InitiateSceneLoad(target, this, extra_data);
 		container.Show();
 	}
 
@@ -60,7 +60,6 @@ public partial class LoadingScreen : Control {
 		if (!LoadingManager.Instance.IsLoading() && !loaded) return;
 
 		if (loaded) {
-			GD.Print(baloonLoadTime);
 			if (baloonLoadTime) {
 				// If loaded and baloonLoadTime enabled we lerp until 99% before finishing
 				loadBar.Value = Mathf.Lerp(loadBar.Value, 100, delta * 150);

@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://cklimdfnjpcyf"]
 
-[ext_resource type="Script" uid="uid://bustlej0tce7r" path="res://scripts/StartScreen.cs" id="1_jaeev"]
+[ext_resource type="Script" uid="uid://bustlej0tce7r" path="res://scripts/MainMenu.cs" id="1_l6cm7"]
+[ext_resource type="Resource" uid="uid://c2a72h5yc2ndj" path="res://resources/levels/demo.tres" id="2_ekxnf"]
 
-[node name="Start" type="Control" unique_id=1948094485]
+[node name="Main menu" type="Control" unique_id=1948094485]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_jaeev")
+script = ExtResource("1_l6cm7")
 loadPath = "uid://bt71rbkwh6a8d"
+level = ExtResource("2_ekxnf")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1894270674]
 layout_mode = 1

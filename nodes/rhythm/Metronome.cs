@@ -14,12 +14,13 @@ public partial class Metronome : Node {
 		}
 	}
 
+	[ExportGroup("Internal")]
+	[Export] public Referee referee;
+
 	private float _bpm = 120;
 	private float _beatPerSec;
 	private float _lastBeat = 0;
 	private float _nextBeatPos;
-
-	private Referee referee;
 
 	// Called on level start
 	public void Start() {
@@ -35,10 +36,7 @@ public partial class Metronome : Node {
 	public override void _Process(double delta) {
 		base._Process(delta);
 
-		referee = Referee.Getinstance();
-		GD.Print(referee);
-		Debug.Assert(referee == null, "No referee in Metronome");
-
+		Debug.Assert(referee != null, "No referee in Metronome");
 		float pos = referee.GetMusicPos();
 
 		if (pos > _nextBeatPos) {

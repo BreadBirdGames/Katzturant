@@ -1,7 +1,6 @@
 using Godot;
-using System;
 
-public partial class StartScreen : Control {
+public partial class MainMenu : Control {
 	[Export(PropertyHint.File, "*.tscn,")] public string loadPath;
 	[Export] public Level level;
 

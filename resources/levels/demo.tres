@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://c2a72h5yc2ndj"]
+
+[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://textures/icon.svg" id="1_4fdbr"]
+[ext_resource type="Script" uid="uid://b3jcpd8bieu38" path="res://resources/levels/Level.cs" id="1_qeyka"]
+[ext_resource type="AudioStream" uid="uid://t0ahggbdyvyd" path="res://sound/tracks/Turkish March.mp3" id="3_k6nrj"]
+
+[resource]
+script = ExtResource("1_qeyka")
+name = "Demo"
+icon = ExtResource("1_4fdbr")
+stream = ExtResource("3_k6nrj")
+directions = Array[int]([1, 2, 3, 4])
+metadata/_custom_type_script = "uid://b3jcpd8bieu38"

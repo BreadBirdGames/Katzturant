@@ -46,6 +46,9 @@ public partial class LoadingManager : Node {
 	}
 
 	public void InitiateSceneLoad(string target, Node _loader) {
+		// To make sure it dosen't trigger extra data
+		extra_data = null;
+
 		GD.Print("Loading ", target);
 		loader = _loader;
 		path = target;
@@ -107,6 +110,8 @@ public partial class LoadingManager : Node {
 		// Extra data
 		if (extra_data != null) {
 			DataScene dataScene = (DataScene)loadedNode;
+			Debug.Assert(dataScene == null, "Load scene isn't DataScene despite getting passed value params");
+
 			dataScene.Setup(extra_data);
 		}
 

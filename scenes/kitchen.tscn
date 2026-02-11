@@ -1,48 +1,184 @@
 [gd_scene format=3 uid="uid://bt71rbkwh6a8d"]
 
-[ext_resource type="Script" uid="uid://d3xbpfldjrdrp" path="res://scripts/Kitchen.cs" id="1_58u3k"]
-[ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="1_cwf2y"]
-[ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
-[ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/referee.tscn" id="3_k1jr4"]
-[ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
-[ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
-[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="9_87bic"]
+[ext_resource type="Script" uid="uid://b817ukeghts0i" path="res://scripts/Map.cs" id="1_7ilqw"]
 
-[node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("referee")]
-script = ExtResource("1_58u3k")
-referee = NodePath("Referee")
-
-[node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
-
-[node name="Metronome" parent="." unique_id=1138057391 node_paths=PackedStringArray("referee") instance=ExtResource("2_vpxcu")]
-referee = NodePath("../Referee")
-
-[node name="Referee" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome") instance=ExtResource("3_k1jr4")]
-musicPlayer = NodePath("../MusicPlayer")
-metronome = NodePath("../Metronome")
-
-[node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
-
-[node name="Judge" parent="." unique_id=809713905 instance=ExtResource("5_ktc20")]
-
-[node name="MainUI" type="Control" parent="." unique_id=89621424]
+[node name="Map" type="Control" unique_id=1717659050 node_paths=PackedStringArray("popup", "LevelNum")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+script = ExtResource("1_7ilqw")
+popup = NodePath("ColorRect2")
+LevelNum = NodePath("ColorRect2/CenterContainer/Panel/VBoxContainer/Label")
 
-[node name="MoneyCounter" parent="MainUI" unique_id=410375138 instance=ExtResource("9_87bic")]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1873881939]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -150.0
-offset_right = 0.0
-offset_bottom = 120.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.50980395, 1)
 
-[connection signal="Tick" from="MusicPlayer" to="Referee" method="_on_music_player_tick"]
+[node name="Level1" type="Button" parent="." unique_id=310661560]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 572.0
+offset_top = 366.0
+offset_right = 747.0
+offset_bottom = 443.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 1"
+
+[node name="Level2" type="Button" parent="." unique_id=922893875]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 237.0
+offset_right = 75.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 2"
+
+[node name="Level3" type="Button" parent="." unique_id=1177159944]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -762.0
+offset_top = 93.0
+offset_right = -587.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 3"
+
+[node name="Level4" type="Button" parent="." unique_id=1550466482]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -39.0
+offset_right = 100.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 4"
+
+[node name="Level5" type="Button" parent="." unique_id=1151835126]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 585.0
+offset_top = -169.0
+offset_right = 760.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 5"
+
+[node name="Level6" type="Button" parent="." unique_id=838308614]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -324.0
+offset_right = 107.0
+offset_bottom = -247.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 6"
+
+[node name="Level7" type="Button" parent="." unique_id=1165359683]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -739.0
+offset_top = -439.0
+offset_right = -564.0
+offset_bottom = -362.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Level 7"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=9458567]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.50980395, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect2" unique_id=1106919748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="ColorRect2/CenterContainer" unique_id=1476947933]
+custom_minimum_size = Vector2(411.585, 272.015)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect2/CenterContainer/Panel" unique_id=32215150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect2/CenterContainer/Panel/VBoxContainer" unique_id=864085180]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Level X"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="ColorRect2/CenterContainer/Panel/VBoxContainer" unique_id=148494105]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Play?"
+
+[connection signal="pressed" from="Level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="Level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="Level4" to="." method="_on_level_4_pressed"]
+[connection signal="pressed" from="Level5" to="." method="_on_level_5_pressed"]
+[connection signal="pressed" from="Level6" to="." method="_on_level_6_pressed"]
+[connection signal="pressed" from="Level7" to="." method="_on_level_7_pressed"]

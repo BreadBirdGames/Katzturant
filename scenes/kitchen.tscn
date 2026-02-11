@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/referee.tscn" id="3_k1jr4"]
 [ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
 [ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
-[ext_resource type="PackedScene" uid="uid://dd5lu5kdcdln8" path="res://nodes/money_counter.tscn" id="9_87bic"]
+[ext_resource type="PackedScene" uid="uid://l2kwshsxasbl" path="res://nodes/rail.tscn" id="7_58u3k"]
+[ext_resource type="PackedScene" uid="uid://dub1txqy2d6el" path="res://nodes/arrow.tscn" id="8_ibrlr"]
 
 [node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("referee")]
 script = ExtResource("1_58u3k")
@@ -30,19 +31,25 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -810.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="MoneyCounter" parent="MainUI" unique_id=410375138 instance=ExtResource("9_87bic")]
+[node name="Panel" parent="MainUI" unique_id=990338232 instance=ExtResource("7_58u3k")]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -150.0
-offset_right = 0.0
-offset_bottom = 120.0
-grow_horizontal = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -135.0
+offset_right = 480.0
+offset_bottom = 135.0
+
+[node name="Arrow" parent="MainUI" unique_id=118785070 instance=ExtResource("8_ibrlr")]
+position = Vector2(532, 234)
 
 [connection signal="Tick" from="MusicPlayer" to="Referee" method="_on_music_player_tick"]

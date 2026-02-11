@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dub1txqy2d6el"]
+
+[ext_resource type="Script" uid="uid://bvx8d0c42cd2c" path="res://nodes/Arrow.cs" id="1_hbbgm"]
+
+[node name="Arrow" type="Node2D" unique_id=118785070 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_hbbgm")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=801238932]

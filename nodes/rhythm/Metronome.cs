@@ -38,7 +38,6 @@ public partial class Metronome : Node {
 
 	// A method where we can declare a BPM if needed
 	public void Start(float newBPM) {
-		GD.Print(newBPM);
 		BPM = newBPM;
 		Start(); // Call base start
 	}

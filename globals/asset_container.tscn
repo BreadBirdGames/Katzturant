@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://rww0fndkbg1i"]
+
+[ext_resource type="Script" uid="uid://bdh860j5awbau" path="res://globals/AssetContainer.cs" id="1_mx8cu"]
+
+[node name="AssetContainer" type="Node" unique_id=984522439]
+script = ExtResource("1_mx8cu")

@@ -6,6 +6,7 @@
 
 [sub_resource type="Animation" id="Animation_kytnl"]
 resource_name = "Fade"
+length = 1.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

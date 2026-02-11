@@ -29,7 +29,13 @@ public partial class LoadingManager : Node {
 	public override void _Ready() {
 		Instance = this; // Singleton pattern
 
-		init_nodes = GetTree().Root.GetChildren();
+		init_nodes = new Array<Node>();
+		foreach (Node node in GetTree().Root.GetChildren()) {
+			// Keep autoloads but ignore current scene
+			if (node != GetTree().CurrentScene) {
+				init_nodes.Add(node);
+			}
+		}
 
 		base._Ready();
 	}
@@ -66,7 +72,7 @@ public partial class LoadingManager : Node {
 		base._Process(delta);
 		if (!IsLoading()) return;
 
-		Array progress = [];
+		Array progress = new Array();
 		ResourceLoader.ThreadLoadStatus status = ResourceLoader.LoadThreadedGetStatus(path, progress);
 
 		if (status == ResourceLoader.ThreadLoadStatus.InProgress) {

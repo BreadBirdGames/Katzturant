@@ -17,10 +17,11 @@ conductor = NodePath("Conductor")
 [node name="Metronome" parent="." unique_id=1138057391 node_paths=PackedStringArray("conductor") instance=ExtResource("2_vpxcu")]
 conductor = NodePath("../Conductor")
 
-[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome", "rail") instance=ExtResource("3_k1jr4")]
+[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome", "rail", "judge") instance=ExtResource("3_k1jr4")]
 musicPlayer = NodePath("../MusicPlayer")
 metronome = NodePath("../Metronome")
 rail = NodePath("../MainUI/Rail")
+judge = NodePath("../Judge")
 
 [node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
 

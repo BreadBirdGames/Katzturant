@@ -1,7 +1,10 @@
 using Godot;
 
 public partial class Arrow : TextureRect {
-	[Export] float speed = -120.0f;
+	[Export] public float speed = -120.0f;
+
+	public Direction direction;
+	public float targetBeatTime;
 
 	public override void _Process(double delta) {
 		base._Process(delta);

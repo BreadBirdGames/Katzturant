@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://nuousbdi1xw7"]
-
-[ext_resource type="Script" uid="uid://dtwvhh3e1w8t3" path="res://nodes/rhythm/Referee.cs" id="1_ql24y"]
-
-[node name="Referee" type="Node" unique_id=1732404170]
-script = ExtResource("1_ql24y")

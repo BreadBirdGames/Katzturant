@@ -12,7 +12,7 @@ public enum Difficulty {
 // 1. keep track of settings,
 // 2. maybe tell other nodes on change
 // 3. modify engine settings to keeps up (E.g set volume based on it's own )
-// (SO, difficulty is up to referees to keep track of for example)
+// (SO, difficulty is up to conductors to keep track of for example)
 // In the future we may want to expand it to also save and load them from the file system
 public partial class SettingsStore : Node {
     // To make it globally accesible

@@ -9,5 +9,5 @@ script = ExtResource("1_qeyka")
 name = "Demo"
 icon = ExtResource("1_4fdbr")
 stream = ExtResource("3_k6nrj")
-directions = Array[int]([0, 1, 2, 0, 2, 1, 0, 3, 4, 0, 4, 3])
+directions = Array[int]([1, 2, 2, 1])
 metadata/_custom_type_script = "uid://b3jcpd8bieu38"

@@ -2,13 +2,12 @@ using Godot;
 
 // The main game start code, more or less just relays stuff
 public partial class Kitchen : DataScene {
-    [Export] public Level level;
-    [Export] public Referee referee;
+    [Export] public Conductor conductor;
 
     public override void _Ready() {
         base._Ready();
 
-        Debug.Assert(referee != null, "Referee is null");
+        Debug.Assert(conductor != null, "Kitchen has no Conductor");
     }
 
     public override void Setup(Godot.Collections.Array<Variant> data) {
@@ -17,9 +16,9 @@ public partial class Kitchen : DataScene {
         Level data_level = (Level)data[0]; // We assume the first passed data param is a Level
         Debug.Assert(data_level != null, "Level data invalid");
 
-        level = data_level;
+        Level level = data_level;
         GD.Print("Starting kitchen with level ", level.name);
 
-        referee.StartSong(level);
+        conductor.StartSong(level);
     }
 }

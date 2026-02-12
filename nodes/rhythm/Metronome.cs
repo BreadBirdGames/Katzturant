@@ -18,7 +18,7 @@ public partial class Metronome : Node {
 	}
 
 	[ExportGroup("Internal")]
-	[Export] public Referee referee;
+	[Export] public Conductor conductor;
 	[Export] public AudioStreamPlayer player;
 
 	private float _bpm = 120;
@@ -28,7 +28,7 @@ public partial class Metronome : Node {
 
 	public override void _Ready() {
 		base._Ready();
-		Debug.Assert(referee != null, "No referee in Metronome");
+		Debug.Assert(conductor != null, "No conductor in Metronome");
 	}
 
 	// Called on level start
@@ -45,7 +45,7 @@ public partial class Metronome : Node {
 	public override void _Process(double delta) {
 		base._Process(delta);
 
-		float pos = referee.GetMusicPos();
+		float pos = conductor.GetMusicPos();
 
 		if (pos > _nextBeatPos) {
 			_lastBeat = (_lastBeat + 1) % 4; // For now we hardcode 4 time signature number

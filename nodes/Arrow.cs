@@ -1,20 +1,18 @@
 using Godot;
 
-[Tool]
-public partial class Arrow : Node2D {
-	[Export] public Sprite2D sprite;
-	private Direction _direction;
-	[Export]
-	public Direction direction {
-		get { return _direction; }
-		set {
-			Texture2D texture = AssetContainer.Instance.GetDirection(value);
+public partial class Arrow : TextureRect {
+	[Export] float speed = -120.0f;
 
-			if (texture != null) {
-				sprite.Texture = texture;
-			}
+	public override void _Process(double delta) {
+		base._Process(delta);
 
-			_direction = value;
-		}
+		Position += new Vector2(speed * (float)delta, 0);
+	}
+
+	public void CalculateDimensions(Vector2 parentSize) {
+		Position = new Vector2(
+			parentSize.X,
+			parentSize.Y / 2 - Size.Y / 2
+		);
 	}
 }

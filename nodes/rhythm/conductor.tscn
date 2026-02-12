@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://nuousbdi1xw7"]
+
+[ext_resource type="Script" uid="uid://clchg4jisx1w4" path="res://nodes/rhythm/Conductor.cs" id="1_dpwse"]
+
+[node name="Conductor" type="Node" unique_id=1732404170]
+script = ExtResource("1_dpwse")

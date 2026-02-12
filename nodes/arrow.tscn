@@ -1,9 +1,21 @@
 [gd_scene format=3 uid="uid://dub1txqy2d6el"]
 
 [ext_resource type="Script" uid="uid://bvx8d0c42cd2c" path="res://nodes/Arrow.cs" id="1_hbbgm"]
+[ext_resource type="Texture2D" uid="uid://wg33myluy2xp" path="res://textures/UpArrow.svg" id="1_nvpot"]
 
-[node name="Arrow" type="Node2D" unique_id=118785070 node_paths=PackedStringArray("sprite")]
+[node name="Arrow" type="TextureRect" unique_id=893007950]
+custom_minimum_size = Vector2(160, 160)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nvpot")
+expand_mode = 2
 script = ExtResource("1_hbbgm")
-sprite = NodePath("Sprite2D")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=801238932]

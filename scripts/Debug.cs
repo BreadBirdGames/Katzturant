@@ -3,7 +3,7 @@ using Godot;
 
 internal static class Debug {
     /// <summary>
-    /// Checks if cond is false, prints string and crashes application
+    /// Assert that cond is true, otherwise crash and print msg
     /// </summary>
     internal static void Assert(bool cond, string msg) {
 #if DEBUG

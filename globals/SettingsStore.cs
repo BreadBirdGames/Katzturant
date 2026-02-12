@@ -26,4 +26,5 @@ public partial class SettingsStore : Node {
     // Our settings
     public Difficulty difficulty;
     public int errorMargin;
+    public float arrowSpeed = 200.0f; // Pixels per second
 }

@@ -15,6 +15,7 @@ public partial class MusicPlayer : Node {
 
 	public void Play(AudioStream song) {
 		mainPlayer.Stream = song;
+		mainPlayer.VolumeDb = 0f; // Full volume
 		mainPlayer.Play();
 
 		EmitSignal(SignalName.Start);

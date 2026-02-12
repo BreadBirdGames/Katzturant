@@ -1,7 +1,7 @@
 using Godot;
 
 public partial class Arrow : TextureRect {
-	[Export] public float speed = -120.0f;
+	public float speed; // Set by Rail when spawned
 
 	public Direction direction;
 	public float targetBeatTime;
@@ -14,8 +14,8 @@ public partial class Arrow : TextureRect {
 
 	public void CalculateDimensions(Vector2 parentSize) {
 		Position = new Vector2(
-			parentSize.X,
-			parentSize.Y / 2 - Size.Y / 2
+			parentSize.X + 160 - Size.X / 2, // Spawn at far right of container (160px beyond rail)
+			parentSize.Y / 2 - Size.Y / 2 // Center arrow vertically
 		);
 	}
 }

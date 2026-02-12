@@ -8,8 +8,8 @@ public partial class Rail : Panel {
 	[Export] public Dictionary<Direction, Texture2D> directionIcons = new Dictionary<Direction, Texture2D>();
 	[Export] public ColorRect hitMarker; // The target position where arrows should hit
 
-	[ExportGroup("Timing")]
-	[Export] public float arrowSpeed = 120.0f; // Pixels per second
+	// Arrow speed is now managed by SettingsStore
+	private float arrowSpeed => SettingsStore.instance.arrowSpeed;
 
 	private Arrow arrowNode;
 	private Array<Arrow> activeArrows = new Array<Arrow>();
@@ -32,8 +32,9 @@ public partial class Rail : Panel {
 	}
 
 	private void CalculateTiming() {
-		// Distance from right edge to hit marker (ColorRect at left)
-		travelDistance = Size.X - hitMarker.Size.X;
+		// Distance from spawn position (160px beyond right edge) to center of hit marker
+		float hitCenter = hitMarker.Position.X + hitMarker.Size.X / 2;
+		travelDistance = Size.X + 160 - hitCenter;
 
 		// Time it takes for arrow to reach hit position
 		lookaheadTime = travelDistance / arrowSpeed;
@@ -74,7 +75,9 @@ public partial class Rail : Panel {
 		foreach (Arrow arrow in activeArrows) {
 			if (arrow.direction != dir) continue;
 
-			float dist = Mathf.Abs(arrow.Position.X - hitPosition);
+			// Compare arrow center position with hit position
+			float arrowCenter = arrow.Position.X + arrow.Size.X / 2;
+			float dist = Mathf.Abs(arrowCenter - hitPosition);
 			if (dist < closestDist) {
 				closest = arrow;
 				closestDist = dist;

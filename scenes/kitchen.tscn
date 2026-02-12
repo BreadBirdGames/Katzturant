@@ -8,9 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
 [ext_resource type="PackedScene" uid="uid://l2kwshsxasbl" path="res://nodes/rail.tscn" id="7_58u3k"]
 
-[node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor")]
+[node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor", "startDelay")]
 script = ExtResource("1_58u3k")
 conductor = NodePath("Conductor")
+startDelay = NodePath("StartDelay")
+
+[node name="StartDelay" type="Timer" parent="." unique_id=1998556702]
+one_shot = true
 
 [node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
 
@@ -43,5 +47,6 @@ offset_left = -480.0
 offset_right = 480.0
 offset_bottom = 180.0
 
+[connection signal="timeout" from="StartDelay" to="." method="_on_start_delay_timeout"]
 [connection signal="Beat" from="Metronome" to="Conductor" method="_on_metronome_beat"]
 [connection signal="Tick" from="MusicPlayer" to="Conductor" method="_on_music_player_tick"]

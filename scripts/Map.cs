@@ -10,6 +10,10 @@ public partial class Map : Control {
 		popup.Hide();
 	}
 
+	public void _on_close_button_pressed() {
+		popup.Hide();
+	}
+
 	public void _on_level_1_pressed() {
 		popup.Show();
 		LevelNum.Text = "Level 1";
@@ -38,4 +42,6 @@ public partial class Map : Control {
 		popup.Show();
 		LevelNum.Text = "Level 7";
 	}
+
+
 }

@@ -1,29 +1,12 @@
 [gd_scene format=3 uid="uid://l2kwshsxasbl"]
 
-[ext_resource type="Script" uid="uid://cfjdle15najxd" path="res://nodes/Rail.cs" id="1_3lqyu"]
-[ext_resource type="PackedScene" uid="uid://dub1txqy2d6el" path="res://nodes/arrow.tscn" id="2_xxrr2"]
-[ext_resource type="Texture2D" uid="uid://wg33myluy2xp" path="res://textures/UpArrow.svg" id="3_8f07p"]
-[ext_resource type="Texture2D" uid="uid://piajrkqslbrw" path="res://textures/DownArrow.svg" id="4_3nng4"]
-[ext_resource type="Texture2D" uid="uid://cqp2puaojgtyj" path="res://textures/LeftArrow.svg" id="5_jgol7"]
-[ext_resource type="Texture2D" uid="uid://cg3dsbtaddlrd" path="res://textures/RightArrow.svg" id="6_5076o"]
-
-[node name="Rail" type="Panel" unique_id=990338232 node_paths=PackedStringArray("container", "hitMarker")]
+[node name="Rail" type="Panel" unique_id=990338232]
 clip_contents = true
 custom_minimum_size = Vector2(960, 90)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
-script = ExtResource("1_3lqyu")
-container = NodePath("Container")
-arrowPrefab = ExtResource("2_xxrr2")
-directionIcons = Dictionary[int, Texture2D]({
-1: ExtResource("3_8f07p"),
-2: ExtResource("4_3nng4"),
-3: ExtResource("5_jgol7"),
-4: ExtResource("6_5076o")
-})
-hitMarker = NodePath("Hitbox")
 
 [node name="Hitbox" type="ColorRect" parent="." unique_id=1500153105]
 custom_minimum_size = Vector2(50, 0)

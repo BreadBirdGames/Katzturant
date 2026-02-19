@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class Metronome : Node {
 	[Signal]
@@ -50,7 +49,7 @@ public partial class Metronome : Node {
 		if (pos > _nextBeatPos) {
 			_lastBeat = (_lastBeat + 1) % 4; // For now we hardcode 4 time signature number
 			_nextBeatPos += _beatPerSec;
-			player.Play();
+			//player.Play();
 
 			EmitSignal(SignalName.Beat, _lastBeat);
 		}

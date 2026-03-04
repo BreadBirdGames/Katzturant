@@ -3,12 +3,16 @@ using Godot;
 // The main game start code, more or less just relays stuff
 public partial class Kitchen : DataScene {
     [Export] public Conductor conductor;
-    private Level level;
+    [Export] public Level level;
 
     public override void _Ready() {
         base._Ready();
 
         Debug.Assert(conductor != null, "Kitchen has no Conductor");
+
+        if (level != null) {
+            Setup([level]);
+        }
     }
 
     public override void Setup(Godot.Collections.Array<Variant> data) {

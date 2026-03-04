@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 
-public partial class Rail : Panel {
+public partial class Rail : PanelContainer {
 	[ExportGroup("Internal")]
 	[Export] public Texture2D upTexture;
 	[Export] public Texture2D downTexture;

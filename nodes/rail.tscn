@@ -5,13 +5,16 @@
 [ext_resource type="Texture2D" uid="uid://piajrkqslbrw" path="res://textures/DownArrow.svg" id="4_3nng4"]
 [ext_resource type="Texture2D" uid="uid://cqp2puaojgtyj" path="res://textures/LeftArrow.svg" id="5_jgol7"]
 [ext_resource type="Texture2D" uid="uid://cg3dsbtaddlrd" path="res://textures/RightArrow.svg" id="6_5076o"]
+[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://textures/icon.svg" id="7_6dqy5"]
 
-[node name="Rail" type="Panel" unique_id=990338232]
-clip_contents = true
+[node name="Rail" type="PanelContainer" unique_id=1416591818]
 custom_minimum_size = Vector2(960, 90)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
+offset_left = -480.0
+offset_right = 480.0
+offset_bottom = 90.0
 grow_horizontal = 2
 script = ExtResource("1_3lqyu")
 upTexture = ExtResource("3_8f07p")
@@ -19,10 +22,16 @@ downTexture = ExtResource("4_3nng4")
 leftTexture = ExtResource("5_jgol7")
 rightTexture = ExtResource("6_5076o")
 
-[node name="Hitbox" type="ColorRect" parent="." unique_id=1500153105]
-custom_minimum_size = Vector2(50, 0)
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 50.0
-grow_vertical = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1582757472]
+layout_mode = 2
+
+[node name="CenterContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1682764401]
+layout_mode = 2
+theme_override_constants/margin_left = -10
+theme_override_constants/margin_top = -10
+theme_override_constants/margin_right = -10
+theme_override_constants/margin_bottom = -10
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CenterContainer" unique_id=1030316120]
+layout_mode = 2
+texture = ExtResource("7_6dqy5")

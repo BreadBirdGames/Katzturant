@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3xbpfldjrdrp" path="res://scripts/Kitchen.cs" id="1_58u3k"]
 [ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="1_cwf2y"]
+[ext_resource type="Resource" uid="uid://c2a72h5yc2ndj" path="res://resources/levels/demo.tres" id="2_ibrlr"]
 [ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/conductor.tscn" id="3_k1jr4"]
 [ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
@@ -11,6 +12,7 @@
 [node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor")]
 script = ExtResource("1_58u3k")
 conductor = NodePath("Conductor")
+level = ExtResource("2_ibrlr")
 
 [node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
 

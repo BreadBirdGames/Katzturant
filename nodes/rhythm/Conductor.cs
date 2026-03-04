@@ -51,7 +51,27 @@ public partial class Conductor : Node {
         // Play our slice animation
         rail.Slice();
 
+        BeatHit? maybeHit = metronome.GetClosestBeatHit(_play_time);
+        if (maybeHit is not BeatHit hit) {
+            return;
+        }
 
+        // Check if this beat is within the level's direction list
+        if (hit.Beat < 0 || hit.Beat >= level.directions.Count) {
+            return;
+        }
+
+        float buffer = GetSPB() * 0.5f; // Half a beat window
+        Direction hit_dir = level.directions[hit.Beat];
+        bool is_hit = dir == hit_dir && hit.Dist <= buffer;
+
+        GD.Print($"Beat {hit.Beat}, dist: {hit.Dist:F3}s (buffer: {buffer:F3}s), dir: {dir} == {hit_dir}, hit: {is_hit}");
+
+        if (is_hit) {
+            (GetNode("../MainUI/Label") as Label).Text = "Hit, " + dir;
+        } else {
+            (GetNode("../MainUI/Label") as Label).Text = "Miss, " + dir;
+        }
     }
 
     public void _on_start_timer_timeout() {

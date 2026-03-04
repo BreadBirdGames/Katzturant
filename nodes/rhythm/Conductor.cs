@@ -4,7 +4,9 @@ using Godot;
 public partial class Conductor : Node {
     [ExportGroup("Internal")]
     [Export] public MusicPlayer musicPlayer;
+    [Export] public Timer startTimer;
     [Export] public Metronome metronome;
+    [Export] public Rail rail;
 
     private float _play_time;
     private Level level;
@@ -15,15 +17,38 @@ public partial class Conductor : Node {
         Debug.Assert(musicPlayer != null, "Conductor has no MusicPlayer");
     }
 
+    public float GetSPB() {
+        return 60 / level.bpm;
+    }
+
     public float GetMusicPos() {
         return _play_time;
     }
 
     public void StartSong(Level level) {
         this.level = level;
+        GD.Print("Waiting with level start");
+
+        float offsetDuration = level.firstBeatOffset * (60 / level.bpm);
+        rail.Start(level.directions, offsetDuration);
+
+        if (level.firstBeatOffset != 0) {
+            startTimer.WaitTime = offsetDuration;
+            startTimer.Start();
+        } else {
+            _startSong();
+        }
+    }
+
+    private void _startSong() {
+        GD.Print("Starting level...");
 
         musicPlayer.Play(level.stream);
         metronome.Start(level.bpm);
+    }
+
+    public void _on_start_timer_timeout() {
+        _startSong();
     }
 
     public void _on_music_player_tick(float time) {
@@ -31,7 +56,10 @@ public partial class Conductor : Node {
     }
 
     public void _on_metronome_beat(float lastBeat) {
-        // Replace with end screen later...
-        Debug.Assert(level.directions.Count != beat_index, "Reached end");
+        beat_index++;
+        if (beat_index >= level.directions.Count) {
+            // Replace with end screen later...
+            GD.Print("Reached end");
+        }
     }
 }

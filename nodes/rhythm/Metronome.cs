@@ -9,7 +9,7 @@ public partial class Metronome : Node {
 		get { return _bpm; }
 		set {
 			GD.Print("BPM set to ", value);
-			if (_bpm > 0) {
+			if (value > 0) {
 				_beatPerSec = 60 / value; // Auto update
 				_bpm = value;
 			}

@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" uid="uid://clchg4jisx1w4" path="res://nodes/rhythm/Conductor.cs" id="1_dpwse"]
 
-[node name="Conductor" type="Node" unique_id=1732404170]
+[node name="Conductor" type="Node" unique_id=1732404170 node_paths=PackedStringArray("startTimer")]
 script = ExtResource("1_dpwse")
+startTimer = NodePath("StartTimer")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=546519915]
+one_shot = true
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

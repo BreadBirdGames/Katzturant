@@ -17,6 +17,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Katztaurant"
 run/main_scene="uid://dxb06bo8l87mi"
 config/features=PackedStringArray("4.6", "C#")
+boot_splash/show_image=false
+boot_splash/stretch_mode=0
 config/icon="res://textures/icon.svg"
 
 [autoload]

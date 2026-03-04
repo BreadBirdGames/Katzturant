@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://nwmdluf0b8hu"]
-
-[ext_resource type="Script" uid="uid://b5qs6wvvb4mlx" path="res://nodes/rhythm/Judge.cs" id="1_kf458"]
-
-[node name="Judge" type="Node" unique_id=809713905]
-script = ExtResource("1_kf458")

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/conductor.tscn" id="3_k1jr4"]
 [ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
-[ext_resource type="PackedScene" uid="uid://nwmdluf0b8hu" path="res://nodes/rhythm/judge.tscn" id="5_ktc20"]
 [ext_resource type="PackedScene" uid="uid://l2kwshsxasbl" path="res://nodes/rail.tscn" id="7_58u3k"]
 
 [node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor")]
@@ -26,8 +25,6 @@ rail = NodePath("../MainUI/Rail")
 
 [node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
 
-[node name="Judge" parent="." unique_id=809713905 instance=ExtResource("5_ktc20")]
-
 [node name="MainUI" type="Control" parent="." unique_id=89621424]
 layout_mode = 3
 anchors_preset = 15
@@ -40,10 +37,10 @@ size_flags_vertical = 3
 
 [node name="Rail" parent="MainUI" unique_id=990338232 node_paths=PackedStringArray("conductor") instance=ExtResource("7_58u3k")]
 layout_mode = 1
-offset_left = -480.0
-offset_right = 480.0
-offset_bottom = 180.0
+offset_top = 15.0
+offset_bottom = 115.0
 conductor = NodePath("../../Conductor")
 
+[connection signal="Clicked" from="ButtonCaster" to="Conductor" method="_on_button_caster_clicked"]
 [connection signal="Beat" from="Metronome" to="Conductor" method="_on_metronome_beat"]
 [connection signal="Tick" from="MusicPlayer" to="Conductor" method="_on_music_player_tick"]

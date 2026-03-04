@@ -47,6 +47,13 @@ public partial class Conductor : Node {
         metronome.Start(level.bpm);
     }
 
+    public void _on_button_caster_clicked(Direction dir) {
+        // Play our slice animation
+        rail.Slice();
+
+
+    }
+
     public void _on_start_timer_timeout() {
         _startSong();
     }

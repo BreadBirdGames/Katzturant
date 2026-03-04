@@ -1,37 +1,34 @@
 [gd_scene format=3 uid="uid://l2kwshsxasbl"]
 
 [ext_resource type="Script" uid="uid://s1lewy43j14h" path="res://nodes/Rail.cs" id="1_3lqyu"]
-[ext_resource type="Texture2D" uid="uid://wg33myluy2xp" path="res://textures/UpArrow.svg" id="3_8f07p"]
-[ext_resource type="Texture2D" uid="uid://piajrkqslbrw" path="res://textures/DownArrow.svg" id="4_3nng4"]
-[ext_resource type="Texture2D" uid="uid://cqp2puaojgtyj" path="res://textures/LeftArrow.svg" id="5_jgol7"]
-[ext_resource type="Texture2D" uid="uid://cg3dsbtaddlrd" path="res://textures/RightArrow.svg" id="6_5076o"]
-[ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://textures/icon.svg" id="7_6dqy5"]
+[ext_resource type="Texture2D" uid="uid://wg33myluy2xp" path="res://textures/UpArrow.png" id="3_8f07p"]
+[ext_resource type="Texture2D" uid="uid://piajrkqslbrw" path="res://textures/DownArrow.png" id="4_3nng4"]
+[ext_resource type="Texture2D" uid="uid://cqp2puaojgtyj" path="res://textures/LeftArrow.png" id="5_jgol7"]
+[ext_resource type="Texture2D" uid="uid://bjk5l2815kd0d" path="res://textures/knife.png" id="6_6dqy5"]
+[ext_resource type="Texture2D" uid="uid://cg3dsbtaddlrd" path="res://textures/RightArrow.png" id="6_5076o"]
 
-[node name="Rail" type="PanelContainer" unique_id=1416591818]
-custom_minimum_size = Vector2(960, 90)
+[node name="Rail" type="Panel" unique_id=449641407 node_paths=PackedStringArray("knife")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -480.0
 offset_right = 480.0
-offset_bottom = 90.0
+offset_bottom = 100.0
 grow_horizontal = 2
 script = ExtResource("1_3lqyu")
+knife_down_offset = Vector2(0, -100)
+knife_time = 0.1
+knife = NodePath("Knife")
 upTexture = ExtResource("3_8f07p")
 downTexture = ExtResource("4_3nng4")
 leftTexture = ExtResource("5_jgol7")
 rightTexture = ExtResource("6_5076o")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1582757472]
-layout_mode = 2
-
-[node name="CenterContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1682764401]
-layout_mode = 2
-theme_override_constants/margin_left = -10
-theme_override_constants/margin_top = -10
-theme_override_constants/margin_right = -10
-theme_override_constants/margin_bottom = -10
-
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CenterContainer" unique_id=1030316120]
-layout_mode = 2
-texture = ExtResource("7_6dqy5")
+[node name="Knife" type="TextureRect" parent="." unique_id=1030316120]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 75.0
+offset_right = 86.0
+offset_bottom = 225.0
+texture = ExtResource("6_6dqy5")
+expand_mode = 1

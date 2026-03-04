@@ -2,7 +2,11 @@ using Godot;
 using Godot.Collections;
 using System;
 
-public partial class Rail : PanelContainer {
+public partial class Rail : Panel {
+	[Export] public Vector2 knife_down_offset;
+	[Export] public float knife_time;
+	[Export] public Control knife;
+
 	[ExportGroup("Internal")]
 	[Export] public Texture2D upTexture;
 	[Export] public Texture2D downTexture;
@@ -11,19 +15,51 @@ public partial class Rail : PanelContainer {
 
 	[Export] public Conductor conductor;
 
+	private Vector2 knife_pos;
+	private bool slicing = false;
+
 	private Array<Direction> directions = new Array<Direction>();
 	private float _virtualTime = -1f;
 	private float _leadIn = 0f;
 
-	public void Start(Array<Direction> _directions, float leadIn = 0f) {
+	public override void _Ready() {
+		base._Ready();
+		knife_pos = knife.Position;
+	}
 
+	public void Start(Array<Direction> _directions, float leadIn = 0f) {
 		directions = _directions;
 		_leadIn = leadIn;
 		_virtualTime = 0f;
+		slicing = false;
+	}
+
+	public void Slice() {
+		slicing = true;
 	}
 
 	public override void _Process(double delta) {
 		base._Process(delta);
+
+		Vector2 target;
+		if (slicing) {
+			target = knife_pos + knife_down_offset;
+		} else {
+			target = knife_pos;
+		}
+
+		float distance = knife_down_offset.Length();
+		float speed;
+		if (knife_time > 0f) {
+			speed = distance / knife_time;
+		} else {
+			speed = distance;
+		}
+
+		knife.Position = knife.Position.MoveToward(target, speed * (float)delta);
+		if (slicing && knife.Position.IsEqualApprox(target)) {
+			slicing = false;
+		}
 
 		if (_virtualTime >= 0f) _virtualTime += (float)delta;
 		QueueRedraw();

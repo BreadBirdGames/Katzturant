@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://piajrkqslbrw"
-path="res://.godot/imported/DownArrow.svg-c9932160d98feea5e4e81e530a9c9bcd.ctex"
+uid="uid://cg3dsbtaddlrd"
+path="res://.godot/imported/RightArrow.png-7fcb887bf7e830668beaedd80e882497.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/DownArrow.svg"
-dest_files=["res://.godot/imported/DownArrow.svg-c9932160d98feea5e4e81e530a9c9bcd.ctex"]
+source_file="res://textures/RightArrow.png"
+dest_files=["res://.godot/imported/RightArrow.png-7fcb887bf7e830668beaedd80e882497.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

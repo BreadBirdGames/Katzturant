@@ -2,6 +2,12 @@ using Godot;
 
 // The one who takes care of state and intercommunication in the rhythm system
 public partial class Conductor : Node {
+    // Replace later based on settings
+    private const float PURRFECT = 0.15f;
+    private const float PAWESOME = 0.25f;
+    //private const float MEOW = ;
+    //private const float CATASTROPHIC = ;
+
     [ExportGroup("Internal")]
     [Export] public MusicPlayer musicPlayer;
     [Export] public Timer startTimer;
@@ -61,18 +67,16 @@ public partial class Conductor : Node {
             return;
         }
 
-        float buffer = GetSPB() * 0.5f; // Half a beat window
-
         Direction hit_dir = level.directions[hit.Beat];
 
-        bool is_hit = dir == hit_dir && hit.Dist <= buffer;
+        if (dir == hit_dir) {
+            GD.Print(hit.Dist);
 
-        GD.Print($"Beat {hit.Beat}, dist: {hit.Dist:F3}s (buffer: {buffer:F3}s), dir: {dir} == {hit_dir}, hit: {is_hit}");
-
-        if (is_hit) {
-            (GetNode("../MainUI/Label") as Label).Text = "Hit, " + dir;
-        } else {
-            (GetNode("../MainUI/Label") as Label).Text = "Miss, " + dir;
+            if (hit.Dist <= PURRFECT) {
+                GD.Print("Purfect");
+            } else if (hit.Dist <= PAWESOME) {
+                GD.Print("Pawesome");
+            }
         }
     }
 

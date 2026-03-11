@@ -41,13 +41,6 @@ offset_top = 15.0
 offset_bottom = 115.0
 conductor = NodePath("../../Conductor")
 
-[node name="Label" type="Label" parent="MainUI" unique_id=822499662]
-layout_mode = 0
-offset_left = 160.0
-offset_top = 240.0
-offset_right = 200.0
-offset_bottom = 263.0
-
 [connection signal="Clicked" from="ButtonCaster" to="Conductor" method="_on_button_caster_clicked"]
 [connection signal="Beat" from="Metronome" to="Conductor" method="_on_metronome_beat"]
 [connection signal="Tick" from="MusicPlayer" to="Conductor" method="_on_music_player_tick"]

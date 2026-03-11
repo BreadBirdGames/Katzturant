@@ -106,7 +106,7 @@ public partial class Rail : Panel {
 			float targetTime = (i + 1) * spb;
 			float arrowX = HitboxCenterX + (targetTime - musicPos) * ScrollSpeed - ArrowSize / 2f;
 
-			if (arrowX + ArrowSize < 0) continue;
+			if (arrowX + ArrowSize / 4 < 0 || arrowX + ArrowSize / 4 > Size.X) continue;
 
 			Texture2D texture = GetArrow(directions[i]);
 			DrawTextureRect(texture, new Rect2(arrowX, arrowY, ArrowSize, ArrowSize), false);

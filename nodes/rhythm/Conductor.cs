@@ -62,7 +62,9 @@ public partial class Conductor : Node {
         }
 
         float buffer = GetSPB() * 0.5f; // Half a beat window
+
         Direction hit_dir = level.directions[hit.Beat];
+
         bool is_hit = dir == hit_dir && hit.Dist <= buffer;
 
         GD.Print($"Beat {hit.Beat}, dist: {hit.Dist:F3}s (buffer: {buffer:F3}s), dir: {dir} == {hit_dir}, hit: {is_hit}");

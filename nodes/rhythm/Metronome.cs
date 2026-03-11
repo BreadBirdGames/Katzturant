@@ -41,6 +41,7 @@ public partial class Metronome : Node {
 	public void Start() {
 		_nextBeatPos = _beatPerSec;
 		_started = true;
+		_beatIndex = 0;
 	}
 
 	// A method where we can declare a BPM if needed
@@ -55,10 +56,12 @@ public partial class Metronome : Node {
 
 		float distToNext = Mathf.Abs(_nextBeatPos - time);
 		float distToPrev = Mathf.Abs(time - (_nextBeatPos - _beatPerSec));
-		if (distToNext < distToPrev)
+
+		if (distToNext < distToPrev) {
 			return new BeatHit { Dist = distToNext, Beat = Mathf.Max(_beatIndex + 1, 0) };
-		else
+		} else {
 			return new BeatHit { Dist = distToPrev, Beat = Mathf.Max(_beatIndex, 0) };
+		}
 	}
 
 	public override void _Process(double delta) {

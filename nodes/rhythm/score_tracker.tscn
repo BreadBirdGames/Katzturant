@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://jr3xpb00qseh"]
+
+[ext_resource type="Script" uid="uid://bmays3j36yi6v" path="res://nodes/rhythm/ScoreTracker.cs" id="1_pgx7t"]
+
+[node name="ScoreTracker" type="Node" unique_id=1226314385]
+script = ExtResource("1_pgx7t")

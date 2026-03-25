@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://caevahm7gsrpt"]
+
+[ext_resource type="Script" uid="uid://gebcnvrwq026" path="res://nodes/menu/ResultsPanel.cs" id="1_stu7w"]
+
+[node name="ResultsPanel" type="PanelContainer" unique_id=1063071357 node_paths=PackedStringArray("result", "purrfectNumLabel", "pawesomeNumLabel", "meowNumLabel", "catastrophicNumLabel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stu7w")
+result = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Label")
+purrfectNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PurrfectNumber")
+pawesomeNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PawesomeNumber")
+meowNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/MeowNumber")
+catastrophicNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/CatastropheNumber")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1529809871]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=271875963]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=665485044]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1958474699]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1592232646]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Result: "
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1748001780]
+layout_mode = 2
+columns = 2
+
+[node name="PurrfectLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=382036754]
+layout_mode = 2
+text = "Purrfect: "
+
+[node name="PurrfectNumber" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=849842003]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "XYZ"
+horizontal_alignment = 2
+
+[node name="PawesomeLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=417785447]
+layout_mode = 2
+text = "Pawesome: "
+
+[node name="PawesomeNumber" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1801117799]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "XYZ"
+horizontal_alignment = 2
+
+[node name="MeowLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2118017174]
+layout_mode = 2
+text = "Meow:"
+
+[node name="MeowNumber" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2089639853]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "XYZ"
+horizontal_alignment = 2
+
+[node name="CatastropheLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=72721870]
+layout_mode = 2
+text = "Catastrophe:"
+
+[node name="CatastropheNumber" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1952406261]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "XYZ"
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=392692686]
+layout_mode = 2
+
+[node name="ReplayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=772364287]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Replay"
+
+[node name="ReturnButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=196071905]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

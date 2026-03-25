@@ -3,22 +3,22 @@ using Godot;
 // The one who takes care of state and intercommunication in the rhythm system
 public partial class Conductor : Node {
     // Replace later based on settings
-    private const float PURRFECT = 0.15f;
-    private const float PAWESOME = 0.25f;
-    private const float MEOW = 0.35f;
-    private const float CATASTROPHIC = 0.45f;
-
-    [ExportGroup("Internal")]
-    [Export] public MusicPlayer musicPlayer;
-    [Export] public Timer startTimer;
-    [Export] public Metronome metronome;
-    [Export] public ScoreTracker scoreTracker;
-    [Export] public Rail rail;
-    [Export] public ResultsPanel resultsPanel;
+    private const float PURRFECT = 0.1f;
+    private const float PAWESOME = 0.2f;
+    private const float MEOW = 0.3f;
+    private const float CATASTROPHIC = 0.5f;
 
     private float _play_time;
-    private Level level;
     private int beat_index;
+    private Level level;
+    [Export] public Metronome metronome;
+
+    [ExportGroup("Internal")] [Export] public MusicPlayer musicPlayer;
+
+    [Export] public Rail rail;
+    [Export] public ResultsPanel resultsPanel;
+    [Export] public ScoreTracker scoreTracker;
+    [Export] public Timer startTimer;
 
     public override void _Ready() {
         base._Ready();
@@ -37,7 +37,7 @@ public partial class Conductor : Node {
         this.level = level;
         GD.Print("Waiting with level start");
 
-        float offsetDuration = level.firstBeatOffset * (60 / level.bpm);
+        var offsetDuration = level.firstBeatOffset * (60 / level.bpm);
         rail.Start(level.directions, offsetDuration);
 
         if (level.firstBeatOffset != 0) {
@@ -65,17 +65,13 @@ public partial class Conductor : Node {
         // Play our slice animation
         rail.Slice();
 
-        BeatHit? maybeHit = metronome.GetClosestBeatHit(_play_time);
-        if (maybeHit is not BeatHit hit) {
-            return;
-        }
+        var maybeHit = metronome.GetClosestBeatHit(_play_time);
+        if (maybeHit is not BeatHit hit) return;
 
         // Check if this beat is within the level's direction list
-        if (hit.Beat < 0 || hit.Beat >= level.directions.Count) {
-            return;
-        }
+        if (hit.Beat < 0 || hit.Beat >= level.directions.Count) return;
 
-        Direction hit_dir = level.directions[hit.Beat];
+        var hit_dir = level.directions[hit.Beat];
 
         if (dir == hit_dir || dir == Direction.DEVSUMBIT) {
             GD.Print(hit.Dist);
@@ -106,8 +102,6 @@ public partial class Conductor : Node {
 
     public void _on_metronome_beat(float lastBeat) {
         beat_index++;
-        if (beat_index >= level.directions.Count) {
-            resultsPanel.Win();
-        }
+        if (beat_index >= level.directions.Count) resultsPanel.Win();
     }
 }

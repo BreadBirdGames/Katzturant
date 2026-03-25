@@ -11,10 +11,11 @@ public partial class Conductor : Node {
     private float _play_time;
     private int beat_index;
     private Level level;
+
     [Export] public Metronome metronome;
 
-    [ExportGroup("Internal")] [Export] public MusicPlayer musicPlayer;
-
+    [ExportGroup("Internal")]
+    [Export] public MusicPlayer musicPlayer;
     [Export] public Rail rail;
     [Export] public ResultsPanel resultsPanel;
     [Export] public ScoreTracker scoreTracker;

@@ -55,7 +55,7 @@ public partial class LoadingManager : Node {
 
 		if (ResourceLoader.HasCached(path)) {
 			// In case it's already loaded
-			InstantiateScene();
+			InstantiateScene(cached: true);
 		} else {
 			// otherwise, begin load
 			ResourceLoader.LoadThreadedRequest(path);
@@ -90,8 +90,10 @@ public partial class LoadingManager : Node {
 		}
 	}
 
-	private void InstantiateScene() {
-		PackedScene resource = ResourceLoader.LoadThreadedGet(path) as PackedScene;
+	private void InstantiateScene(bool cached = false) {
+		PackedScene resource = cached
+			? ResourceLoader.Load<PackedScene>(path)
+			: ResourceLoader.LoadThreadedGet(path) as PackedScene;
 
 		// To block process
 		path = "";

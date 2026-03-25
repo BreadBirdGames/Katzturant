@@ -36,11 +36,11 @@ public partial class PauseMenu : Control {
     }
 
     public void _on_settings_button_pressed() {
+        // Menu stack stuffz later
         SettingsManager.Instance.Open();
     }
 
     public void _on_quit_button_pressed() {
-        // Menu stack stuffz later
         GetTree().Quit();
     }
 }

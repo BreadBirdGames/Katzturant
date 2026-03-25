@@ -4,6 +4,7 @@ using Godot;
 public partial class Kitchen : DataScene {
     [Export] public Conductor conductor;
     [Export] public Level level;
+    [Export(PropertyHint.File, "*.tscn,")] public string loadPath;
 
     public override void _Ready() {
         base._Ready();
@@ -13,6 +14,11 @@ public partial class Kitchen : DataScene {
         if (level != null) {
             Setup([level]);
         }
+    }
+
+    public void Replay() {
+        // We assume to always be the last scene, might want to replace later.
+        LoadingScreen.Instance.LoadScene(loadPath, [level]);
     }
 
     public override void Setup(Godot.Collections.Array<Variant> data) {

@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class BootScreen : Control {
 	public static BootScreen Instance;

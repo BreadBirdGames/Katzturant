@@ -50,6 +50,10 @@ public partial class Metronome : Node {
 		Start(); // Call base start
 	}
 
+	public void Stop() {
+		_started = false;
+	}
+
 	// Returns how far we are from the closest beat and which beat that is, or null if not active
 	public BeatHit? GetClosestBeatHit(float time) {
 		if (!_started) return null;

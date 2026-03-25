@@ -2,28 +2,37 @@
 
 [ext_resource type="Script" uid="uid://d3xbpfldjrdrp" path="res://scripts/Kitchen.cs" id="1_58u3k"]
 [ext_resource type="PackedScene" uid="uid://cgrd3d8fid3mo" path="res://nodes/rhythm/button_caster.tscn" id="1_cwf2y"]
-[ext_resource type="Resource" uid="uid://c2a72h5yc2ndj" path="res://resources/levels/demo.tres" id="2_ibrlr"]
 [ext_resource type="PackedScene" uid="uid://vnvlbwmmwem8" path="res://nodes/rhythm/metronome.tscn" id="2_vpxcu"]
 [ext_resource type="PackedScene" uid="uid://nuousbdi1xw7" path="res://nodes/rhythm/conductor.tscn" id="3_k1jr4"]
 [ext_resource type="PackedScene" uid="uid://cjfjh11cs1ar5" path="res://nodes/rhythm/music_player.tscn" id="4_umms5"]
 [ext_resource type="PackedScene" uid="uid://l2kwshsxasbl" path="res://nodes/rail.tscn" id="7_58u3k"]
+[ext_resource type="PackedScene" uid="uid://jr3xpb00qseh" path="res://nodes/rhythm/score_tracker.tscn" id="7_ibrlr"]
+[ext_resource type="PackedScene" uid="uid://caevahm7gsrpt" path="res://nodes/menu/results_panel.tscn" id="9_mwmjw"]
 
 [node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor")]
 script = ExtResource("1_58u3k")
 conductor = NodePath("Conductor")
-level = ExtResource("2_ibrlr")
+loadPath = "uid://bt71rbkwh6a8d"
 
 [node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
 
 [node name="Metronome" parent="." unique_id=1138057391 node_paths=PackedStringArray("conductor") instance=ExtResource("2_vpxcu")]
 conductor = NodePath("../Conductor")
 
-[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome", "rail") instance=ExtResource("3_k1jr4")]
+[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("musicPlayer", "metronome", "scoreTracker", "rail", "resultsPanel") instance=ExtResource("3_k1jr4")]
 musicPlayer = NodePath("../MusicPlayer")
 metronome = NodePath("../Metronome")
+scoreTracker = NodePath("../ScoreTracker")
 rail = NodePath("../MainUI/Rail")
+resultsPanel = NodePath("../MainUI/ResultsPanel")
 
 [node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
+
+[node name="ScoreTracker" parent="." unique_id=1226314385 instance=ExtResource("7_ibrlr")]
+purrfectWeight = 3
+pawesomeWeight = 2
+meowWeight = 1
+catastrophicWeight = -1
 
 [node name="MainUI" type="Control" parent="." unique_id=89621424]
 layout_mode = 3
@@ -40,6 +49,12 @@ layout_mode = 1
 offset_top = 15.0
 offset_bottom = 115.0
 conductor = NodePath("../../Conductor")
+
+[node name="ResultsPanel" parent="MainUI" unique_id=125830416 node_paths=PackedStringArray("scoreTracker", "conductor", "kitchen") instance=ExtResource("9_mwmjw")]
+layout_mode = 1
+scoreTracker = NodePath("../../ScoreTracker")
+conductor = NodePath("../../Conductor")
+kitchen = NodePath("../..")
 
 [connection signal="Clicked" from="ButtonCaster" to="Conductor" method="_on_button_caster_clicked"]
 [connection signal="Beat" from="Metronome" to="Conductor" method="_on_metronome_beat"]

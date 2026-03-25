@@ -1,7 +1,7 @@
 using Godot;
 using Godot.Collections;
 
-public enum Direction { NONE, UP, DOWN, LEFT, RIGHT }
+public enum Direction { NONE, UP, DOWN, LEFT, RIGHT, DEVSUMBIT }
 
 [GlobalClass]
 public partial class Level : Resource {

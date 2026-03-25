@@ -5,14 +5,16 @@ public partial class Conductor : Node {
     // Replace later based on settings
     private const float PURRFECT = 0.15f;
     private const float PAWESOME = 0.25f;
-    //private const float MEOW = ;
-    //private const float CATASTROPHIC = ;
+    private const float MEOW = 0.35f;
+    private const float CATASTROPHIC = 0.45f;
 
     [ExportGroup("Internal")]
     [Export] public MusicPlayer musicPlayer;
     [Export] public Timer startTimer;
     [Export] public Metronome metronome;
+    [Export] public ScoreTracker scoreTracker;
     [Export] public Rail rail;
+    [Export] public ResultsPanel resultsPanel;
 
     private float _play_time;
     private Level level;
@@ -46,6 +48,12 @@ public partial class Conductor : Node {
         }
     }
 
+    public void StopGame() {
+        musicPlayer.Stop();
+        metronome.Stop();
+        rail.Stop();
+    }
+
     private void _startSong() {
         GD.Print("Starting level...");
 
@@ -69,13 +77,21 @@ public partial class Conductor : Node {
 
         Direction hit_dir = level.directions[hit.Beat];
 
-        if (dir == hit_dir) {
+        if (dir == hit_dir || dir == Direction.DEVSUMBIT) {
             GD.Print(hit.Dist);
 
             if (hit.Dist <= PURRFECT) {
+                scoreTracker.purrfectCount++;
                 GD.Print("Purfect");
             } else if (hit.Dist <= PAWESOME) {
+                scoreTracker.pawesomeCount++;
                 GD.Print("Pawesome");
+            } else if (hit.Dist <= MEOW) {
+                scoreTracker.meowCount++;
+                GD.Print("MEOW");
+            } else if (hit.Dist <= CATASTROPHIC) {
+                scoreTracker.catastrophicCount++;
+                GD.Print("CATASTROPHIC");
             }
         }
     }
@@ -91,8 +107,7 @@ public partial class Conductor : Node {
     public void _on_metronome_beat(float lastBeat) {
         beat_index++;
         if (beat_index >= level.directions.Count) {
-            // Replace with end screen later...
-            GD.Print("Reached end");
+            resultsPanel.Win();
         }
     }
 }

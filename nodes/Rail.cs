@@ -17,6 +17,7 @@ public partial class Rail : Panel {
 
 	private Vector2 knife_pos;
 	private bool slicing = false;
+	private bool _stopped = true;
 
 	private Array<Direction> directions = new Array<Direction>();
 	private float _virtualTime = -1f;
@@ -32,6 +33,11 @@ public partial class Rail : Panel {
 		_leadIn = leadIn;
 		_virtualTime = 0f;
 		slicing = false;
+		_stopped = false;
+	}
+
+	public void Stop() {
+		_stopped = true;
 	}
 
 	public void Slice() {
@@ -39,7 +45,7 @@ public partial class Rail : Panel {
 	}
 
 	public override void _Process(double delta) {
-		base._Process(delta);
+		if (_stopped) return;
 
 		Vector2 target;
 		if (slicing) {

@@ -4,9 +4,13 @@ using Godot;
 public partial class Conductor : Node {
     // Replace later based on settings
     private const float PURRFECT = 0.1f;
-    private const float PAWESOME = 0.2f;
-    private const float MEOW = 0.3f;
-    private const float CATASTROPHIC = 0.5f;
+    private const float PAWESOME = 0.25f;
+    private const float MEOW = 0.5f;
+    private Direction _clickDir;
+    private float _clickTime;
+
+    // Pending click state — stored on click, evaluated on beat
+    private bool _hasClick;
 
     private float _play_time;
     private int beat_index;
@@ -63,34 +67,11 @@ public partial class Conductor : Node {
     }
 
     public void _on_button_caster_clicked(Direction dir) {
-        // Play our slice animation
         rail.Slice();
 
-        var maybeHit = metronome.GetClosestBeatHit(_play_time);
-        if (maybeHit is not BeatHit hit) return;
-
-        // Check if this beat is within the level's direction list
-        if (hit.Beat < 0 || hit.Beat >= level.directions.Count) return;
-
-        var hit_dir = level.directions[hit.Beat];
-
-        if (dir == hit_dir || dir == Direction.DEVSUMBIT) {
-            GD.Print(hit.Dist);
-
-            if (hit.Dist <= PURRFECT) {
-                scoreTracker.purrfectCount++;
-                GD.Print("Purfect");
-            } else if (hit.Dist <= PAWESOME) {
-                scoreTracker.pawesomeCount++;
-                GD.Print("Pawesome");
-            } else if (hit.Dist <= MEOW) {
-                scoreTracker.meowCount++;
-                GD.Print("MEOW");
-            } else if (hit.Dist <= CATASTROPHIC) {
-                scoreTracker.catastrophicCount++;
-                GD.Print("CATASTROPHIC");
-            }
-        }
+        _hasClick = true;
+        _clickDir = dir;
+        _clickTime = _play_time;
     }
 
     public void _on_start_timer_timeout() {
@@ -102,7 +83,56 @@ public partial class Conductor : Node {
     }
 
     public void _on_metronome_beat(float lastBeat) {
+        // Evaluate the current beat before advancing
+        if (beat_index < level.directions.Count) _evaluateBeat(beat_index);
+
         beat_index++;
         if (beat_index >= level.directions.Count) resultsPanel.Win();
+    }
+
+    private void _evaluateBeat(int beatIdx) {
+        var expectedDir = level.directions[beatIdx];
+
+        if (expectedDir == Direction.NONE) return;
+
+        // No click at all — miss
+        if (!_hasClick) {
+            scoreTracker.catastrophicCount++;
+            GD.Print("CATASTROPHIC (miss)");
+            return;
+        }
+
+        _hasClick = false;
+
+        // Wrong direction
+        if (_clickDir != expectedDir && _clickDir != Direction.DEVSUMBIT) {
+            scoreTracker.catastrophicCount++;
+            GD.Print("CATASTROPHIC (wrong direction)");
+            return;
+        }
+
+        // Check timing against the closest beat
+        var maybeHit = metronome.GetClosestBeatHit(_clickTime);
+        if (maybeHit is not BeatHit hit) {
+            scoreTracker.catastrophicCount++;
+            return;
+        }
+
+        GD.Print(hit.Dist);
+
+        if (hit.Dist <= PURRFECT) {
+            scoreTracker.purrfectCount++;
+            GD.Print("Purrfect");
+        } else if (hit.Dist <= PAWESOME) {
+            scoreTracker.pawesomeCount++;
+            GD.Print("Pawesome");
+        } else if (hit.Dist <= MEOW) {
+            scoreTracker.meowCount++;
+            GD.Print("Meow");
+        } else {
+            // Clicked but timing was too far off
+            scoreTracker.catastrophicCount++;
+            GD.Print("CATASTROPHIC (bad timing)");
+        }
     }
 }

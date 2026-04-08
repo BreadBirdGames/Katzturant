@@ -11,6 +11,8 @@ public partial class ResultsPanel : Control {
 	[Export] public Label meowNumLabel;
 	[Export] public Label catastrophicNumLabel;
 
+	private bool finished;
+
 	public override void _Ready() {
 		base._Ready();
 
@@ -28,9 +30,25 @@ public partial class ResultsPanel : Control {
 	}
 
 	public void Win() {
-		int score = scoreTracker.GetScore();
+		int scoreNum = scoreTracker.GetScore();
 
-		result.Text = "Result: " + score + " points";
+		result.Text = "Result: " + scoreNum + " points";
+
+		if (!finished) {
+			Score score = new Score();
+			score.purrfect = scoreTracker.purrfectCount;
+			score.pawesome = scoreTracker.pawesomeCount;
+			score.meow = scoreTracker.meowCount;
+			score.catastrophic = scoreTracker.catastrophicCount;
+			score.score = scoreNum;
+			score.levelUID = ResourceUid.PathToUid(kitchen.level.ResourcePath);
+
+			ScoreManager.Instance.SetScore(
+				score
+			);
+			finished = true;
+		}
+
 		Finish();
 	}
 

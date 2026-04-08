@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://cxea7b3qa6v0x"]
+
+[ext_resource type="Texture2D" uid="uid://clsfypmwi8dxl" path="res://textures/cat/idle_1.png" id="1_ggugx"]
+[ext_resource type="Script" uid="uid://cjfeyrw4ky64h" path="res://nodes/Cat.cs" id="2_il4pb"]
+[ext_resource type="Texture2D" uid="uid://dj1qklrqddoc4" path="res://textures/cat/down_1.png" id="3_dyr71"]
+[ext_resource type="Texture2D" uid="uid://cfdwmf42bshby" path="res://textures/cat/idle_2.png" id="3_il4pb"]
+[ext_resource type="Texture2D" uid="uid://c2566ntfw5sqw" path="res://textures/cat/up_1.png" id="4_apbuw"]
+[ext_resource type="Texture2D" uid="uid://cenf2yy13jrxv" path="res://textures/cat/down_2.png" id="4_tx3vt"]
+[ext_resource type="Texture2D" uid="uid://bj41r61naf7t5" path="res://textures/cat/up_2.png" id="5_fvvjj"]
+[ext_resource type="Texture2D" uid="uid://d3fren7k46cjf" path="res://textures/cat/left_1.png" id="6_xtjac"]
+[ext_resource type="Texture2D" uid="uid://c1aq56qcleig1" path="res://textures/cat/left_2.png" id="7_61ws5"]
+[ext_resource type="Texture2D" uid="uid://cv5tdqkuvd4j4" path="res://textures/cat/right_1.png" id="8_6wd0e"]
+[ext_resource type="Texture2D" uid="uid://b0kpbmlsiwnnc" path="res://textures/cat/right_2.png" id="9_j1qyh"]
+
+[sub_resource type="Animation" id="Animation_dyr71"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_ggugx")]
+}
+
+[sub_resource type="Animation" id="Animation_p7qfu"]
+resource_name = "down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_dyr71"), ExtResource("4_tx3vt")]
+}
+
+[sub_resource type="Animation" id="Animation_ggugx"]
+resource_name = "idle"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("1_ggugx"), ExtResource("3_il4pb")]
+}
+
+[sub_resource type="Animation" id="Animation_apbuw"]
+resource_name = "left"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("6_xtjac"), ExtResource("7_61ws5")]
+}
+
+[sub_resource type="Animation" id="Animation_fvvjj"]
+resource_name = "right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("8_6wd0e"), ExtResource("9_j1qyh")]
+}
+
+[sub_resource type="Animation" id="Animation_il4pb"]
+resource_name = "up"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("4_apbuw"), ExtResource("5_fvvjj")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_il4pb"]
+_data = {
+&"RESET": SubResource("Animation_dyr71"),
+&"down": SubResource("Animation_p7qfu"),
+&"idle": SubResource("Animation_ggugx"),
+&"left": SubResource("Animation_apbuw"),
+&"right": SubResource("Animation_fvvjj"),
+&"up": SubResource("Animation_il4pb")
+}
+
+[node name="Cat" type="TextureRect" unique_id=1463620160 node_paths=PackedStringArray("player")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -215.0
+offset_right = 206.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ggugx")
+expand_mode = 5
+script = ExtResource("2_il4pb")
+player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1569801274]
+libraries/ = SubResource("AnimationLibrary_il4pb")
+speed_scale = 1.5
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://l2kwshsxasbl" path="res://nodes/rail.tscn" id="7_58u3k"]
 [ext_resource type="PackedScene" uid="uid://jr3xpb00qseh" path="res://nodes/rhythm/score_tracker.tscn" id="7_ibrlr"]
 [ext_resource type="PackedScene" uid="uid://caevahm7gsrpt" path="res://nodes/menu/results_panel.tscn" id="9_mwmjw"]
+[ext_resource type="Texture2D" uid="uid://bh46edqek7g07" path="res://textures/counter.png" id="10_cwf2y"]
+[ext_resource type="PackedScene" uid="uid://cxea7b3qa6v0x" path="res://nodes/cat.tscn" id="10_k1jr4"]
+[ext_resource type="Texture2D" uid="uid://dgqq47kpkrfg5" path="res://textures/oven_closed.png" id="12_k1jr4"]
 
 [node name="Kitchen" type="Node" unique_id=825584526 node_paths=PackedStringArray("conductor")]
 script = ExtResource("1_58u3k")
@@ -53,12 +56,53 @@ offset_top = 15.0
 offset_bottom = 115.0
 conductor = NodePath("../../Conductor")
 
+[node name="Cat" parent="MainUI" unique_id=1463620160 node_paths=PackedStringArray("conductor") instance=ExtResource("10_k1jr4")]
+layout_mode = 1
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -550.0
+offset_bottom = 0.0
+grow_vertical = 0
+conductor = NodePath("../../Conductor")
+
+[node name="Counter" type="TextureRect" parent="MainUI" unique_id=752853839]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -150.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("10_cwf2y")
+expand_mode = 3
+
+[node name="Oven" type="TextureRect" parent="MainUI" unique_id=680800805]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -337.0
+offset_top = -335.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("12_k1jr4")
+expand_mode = 1
+
 [node name="ResultsPanel" parent="MainUI" unique_id=125830416 node_paths=PackedStringArray("scoreTracker", "conductor", "kitchen") instance=ExtResource("9_mwmjw")]
+visible = false
 layout_mode = 1
 scoreTracker = NodePath("../../ScoreTracker")
 conductor = NodePath("../../Conductor")
 kitchen = NodePath("../..")
 
 [connection signal="Clicked" from="ButtonCaster" to="Conductor" method="_on_button_caster_clicked"]
+[connection signal="Clicked" from="ButtonCaster" to="MainUI/Cat" method="_on_button_caster_clicked"]
 [connection signal="Beat" from="Metronome" to="Conductor" method="_on_metronome_beat"]
 [connection signal="Tick" from="MusicPlayer" to="Conductor" method="_on_music_player_tick"]

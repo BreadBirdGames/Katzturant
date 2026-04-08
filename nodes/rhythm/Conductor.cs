@@ -11,6 +11,7 @@ public partial class Conductor : Node {
     private float _play_time;
     private int beat_index;
     private Level level;
+    public bool playing;
 
     [Export] public float purrfect = 0.1f;
     [Export] public float pawesome = 0.25f;
@@ -45,6 +46,7 @@ public partial class Conductor : Node {
 
         var offsetDuration = level.firstBeatOffset * (60 / level.bpm);
         rail.Start(level.directions, offsetDuration);
+        playing = true;
 
         if (level.firstBeatOffset != 0) {
             startTimer.WaitTime = offsetDuration;
@@ -58,6 +60,7 @@ public partial class Conductor : Node {
         musicPlayer.Stop();
         metronome.Stop();
         rail.Stop();
+        playing = false;
     }
 
     private void _startSong() {

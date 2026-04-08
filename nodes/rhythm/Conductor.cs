@@ -20,8 +20,8 @@ public partial class Conductor : Node {
     [Export] public Metronome metronome;
 
     [ExportGroup("Internal")]
+    [Export] public AnimationPlayer gamePlayer;
     [Export] public MusicPlayer musicPlayer;
-    // Replace later based on settings
     [Export] public Rail rail;
     [Export] public ResultsPanel resultsPanel;
     [Export] public ScoreTracker scoreTracker;
@@ -86,12 +86,24 @@ public partial class Conductor : Node {
         _play_time = time;
     }
 
+    public void _on_game_player_animation_finished(string anim_name) {
+        if (anim_name == "win_anim") {
+            resultsPanel.Win();
+        }
+    }
+
     public void _on_metronome_beat(float lastBeat) {
         // Evaluate the current beat before advancing
-        if (beat_index < level.directions.Count) _evaluateBeat(beat_index);
+        if (beat_index < level.directions.Count) {
+            _evaluateBeat(beat_index);
+        }
 
         beat_index++;
-        if (beat_index >= level.directions.Count) resultsPanel.Win();
+
+        if (beat_index >= level.directions.Count) {
+            StopGame();
+            gamePlayer.Play("win_anim");
+        }
     }
 
     private void _evaluateBeat(int beatIdx) {

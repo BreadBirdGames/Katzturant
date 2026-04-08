@@ -25,7 +25,6 @@ public partial class ResultsPanel : Control {
 		meowNumLabel.Text = scoreTracker.meowCount.ToString();
 		catastrophicNumLabel.Text = scoreTracker.catastrophicCount.ToString();
 
-		conductor.StopGame();
 		Show();
 	}
 

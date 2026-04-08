@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bevuh17txd7n3"]
+
+[ext_resource type="Texture2D" uid="uid://dgqq47kpkrfg5" path="res://textures/oven_closed.png" id="1_ncu5c"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_50cnm"]
+script/source = "using Godot;
+
+public partial class Oven : TextureRect {
+	[Export] public AnimationPlayer player;
+}
+"
+
+[node name="Oven" type="TextureRect" unique_id=1702752818]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -337.0
+offset_top = -335.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("1_ncu5c")
+expand_mode = 1
+script = SubResource("CSharpScript_50cnm")

@@ -8,7 +8,8 @@ csharp_new_line_before_members_in_object_initializers = false
 csharp_new_line_before_members_in_anonymous_types = false
 csharp_new_line_between_query_expression_clauses = false
 
-# Rider/ReSharper: keep existing attribute arrangement
+# Rider/ReSharper: disable member reordering on format/save
 resharper_keep_existing_attribute_arrangement = true
 resharper_keep_existing_declaration_members_arrangement = true
+resharper_arrange_type_members = false
 resharper_blank_lines_around_field = 0

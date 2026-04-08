@@ -2,10 +2,6 @@ using Godot;
 
 // The one who takes care of state and intercommunication in the rhythm system
 public partial class Conductor : Node {
-    // Replace later based on settings
-    private const float PURRFECT = 0.1f;
-    private const float PAWESOME = 0.25f;
-    private const float MEOW = 0.5f;
     private Direction _clickDir;
     private float _clickTime;
 
@@ -16,10 +12,15 @@ public partial class Conductor : Node {
     private int beat_index;
     private Level level;
 
+    [Export] public float purrfect = 0.1f;
+    [Export] public float pawesome = 0.25f;
+    [Export] public float meow = 0.5f;
+
     [Export] public Metronome metronome;
 
     [ExportGroup("Internal")]
     [Export] public MusicPlayer musicPlayer;
+    // Replace later based on settings
     [Export] public Rail rail;
     [Export] public ResultsPanel resultsPanel;
     [Export] public ScoreTracker scoreTracker;
@@ -120,13 +121,13 @@ public partial class Conductor : Node {
 
         GD.Print(hit.Dist);
 
-        if (hit.Dist <= PURRFECT) {
+        if (hit.Dist <= purrfect) {
             scoreTracker.purrfectCount++;
             GD.Print("Purrfect");
-        } else if (hit.Dist <= PAWESOME) {
+        } else if (hit.Dist <= pawesome) {
             scoreTracker.pawesomeCount++;
             GD.Print("Pawesome");
-        } else if (hit.Dist <= MEOW) {
+        } else if (hit.Dist <= meow) {
             scoreTracker.meowCount++;
             GD.Print("Meow");
         } else {

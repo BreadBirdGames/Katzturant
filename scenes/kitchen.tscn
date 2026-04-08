@@ -14,7 +14,6 @@
 script = ExtResource("1_58u3k")
 conductor = NodePath("Conductor")
 level = ExtResource("2_mwmjw")
-loadPath = "uid://bt71rbkwh6a8d"
 
 [node name="ButtonCaster" parent="." unique_id=1189257490 instance=ExtResource("1_cwf2y")]
 
@@ -22,6 +21,8 @@ loadPath = "uid://bt71rbkwh6a8d"
 conductor = NodePath("../Conductor")
 
 [node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("metronome", "musicPlayer", "rail", "resultsPanel", "scoreTracker") instance=ExtResource("3_k1jr4")]
+purrfect = 0.2
+pawesome = 0.35
 metronome = NodePath("../Metronome")
 musicPlayer = NodePath("../MusicPlayer")
 rail = NodePath("../MainUI/Rail")

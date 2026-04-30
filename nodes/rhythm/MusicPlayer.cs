@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 // This node plays a music stream and reports it's state through the top signals
 public partial class MusicPlayer : Node {
@@ -28,8 +27,6 @@ public partial class MusicPlayer : Node {
 	}
 
 	public override void _Process(double delta) {
-		base._Process(delta);
-
 		if (mainPlayer.Playing) {
 			EmitSignal(
 				SignalName.Tick,

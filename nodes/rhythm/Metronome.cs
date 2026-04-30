@@ -69,8 +69,6 @@ public partial class Metronome : Node {
 	}
 
 	public override void _Process(double delta) {
-		base._Process(delta);
-
 		float pos = conductor.GetMusicPos();
 
 		if (pos > _nextBeatPos) {

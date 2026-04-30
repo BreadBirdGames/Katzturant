@@ -1,6 +1,5 @@
 using Godot;
 using Godot.Collections;
-using System;
 
 public partial class Rail : Panel {
 	[Export] public Vector2 knife_down_offset;

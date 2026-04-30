@@ -121,6 +121,8 @@ public partial class ScoreManager : Node {
 		GD.Print(levelUIDS);
 		GD.Print(scores);
 
+		if (OS.GetName() == "Web") return;
+
 		int index = levelUIDS.IndexOf(score.levelUID);
 		Debug.Assert(index >= 0 && index < scores.Length, "Invalid score");
 		scores[index] = score;
@@ -129,6 +131,7 @@ public partial class ScoreManager : Node {
 			Save();
 		}
 	}
+
 	private void Save() {
 		var json = ScoresToJson(scores);
 		using var file = FileAccess.Open(SCORES_PATH, FileAccess.ModeFlags.Write);

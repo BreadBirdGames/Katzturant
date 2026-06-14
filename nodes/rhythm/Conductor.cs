@@ -1,3 +1,4 @@
+using System.Transactions;
 using Godot;
 
 // The one who takes care of state and intercommunication in the rhythm system
@@ -12,6 +13,7 @@ public partial class Conductor : Node {
     private int beat_index;
     private Level level;
     public bool playing;
+    public bool started;
 
     [Export] public float purrfect = 0.1f;
     [Export] public float pawesome = 0.25f;
@@ -37,7 +39,7 @@ public partial class Conductor : Node {
     }
 
     public float GetMusicPos() {
-        return _play_time;
+        return started ? _play_time : -1;
     }
 
     public void StartSong(Level level) {
@@ -67,6 +69,7 @@ public partial class Conductor : Node {
 
     private void _startSong() {
         GD.Print("Starting level...");
+        started = true;
 
         musicPlayer.Play();
         metronome.Start(level.bpm);

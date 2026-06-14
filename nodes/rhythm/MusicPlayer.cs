@@ -11,21 +11,17 @@ public partial class MusicPlayer : Node {
 
 	[ExportGroup("Internal")]
 	[Export] public AudioStreamPlayer mainPlayer;
+	[Export] public Conductor conductor;
 
 	public void LoadSong(AudioStream song) {
-		ResourceLoader.Load(song.ResourcePath);
-		GD.Load(song.ResourcePath);
-
 		mainPlayer.Stream = song;
 		mainPlayer.VolumeDb = -80f; // Silent
 		mainPlayer.Play();
-
-		mainPlayer.Playing = false;
 	}
 
 	public void Play() {
 		mainPlayer.VolumeDb = 0f; // Full volume
-		mainPlayer.Play(0);
+		mainPlayer.Seek(0);
 
 		EmitSignal(SignalName.Start);
 	}
@@ -37,7 +33,7 @@ public partial class MusicPlayer : Node {
 	}
 
 	public override void _Process(double delta) {
-		if (mainPlayer.Playing) {
+		if (conductor.started) {
 			EmitSignal(
 				SignalName.Tick,
 				mainPlayer.GetPlaybackPosition() +

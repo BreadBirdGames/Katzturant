@@ -75,7 +75,8 @@ rail = NodePath("../MainUI/Rail")
 resultsPanel = NodePath("../MainUI/ResultsPanel")
 scoreTracker = NodePath("../ScoreTracker")
 
-[node name="MusicPlayer" parent="." unique_id=1407059801 instance=ExtResource("4_umms5")]
+[node name="MusicPlayer" parent="." unique_id=1407059801 node_paths=PackedStringArray("conductor") instance=ExtResource("4_umms5")]
+conductor = NodePath("../Conductor")
 
 [node name="ScoreTracker" parent="." unique_id=1226314385 instance=ExtResource("7_ibrlr")]
 purrfectWeight = 3

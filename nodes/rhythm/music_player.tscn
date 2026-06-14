@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cjfjh11cs1ar5"]
 
 [ext_resource type="Script" uid="uid://coweok1crplh" path="res://nodes/rhythm/MusicPlayer.cs" id="1_s6y3l"]
+[ext_resource type="AudioStream" uid="uid://dsvtdo40gvy51" path="res://sound/tracks/It's my life.mp3" id="2_lras4"]
 
 [node name="MusicPlayer" type="Node" unique_id=1407059801 node_paths=PackedStringArray("mainPlayer")]
 script = ExtResource("1_s6y3l")
 mainPlayer = NodePath("main_player")
 
 [node name="main_player" type="AudioStreamPlayer" parent="." unique_id=105236874]
+stream = ExtResource("2_lras4")

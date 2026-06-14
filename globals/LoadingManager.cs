@@ -112,6 +112,7 @@ public partial class LoadingManager : Node {
 			Debug.Assert(dataScene != null, "Load scene isn't DataScene despite getting passed value params");
 
 			GD.Print("Passing extra data to data scene");
+			// This also makes us wait for whatever loading is done in setup
 			dataScene.Setup(extra_data);
 		}
 

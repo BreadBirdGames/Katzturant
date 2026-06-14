@@ -46,7 +46,9 @@ public partial class Conductor : Node {
 
         var offsetDuration = level.firstBeatOffset * (60 / level.bpm);
         rail.Start(level.directions, offsetDuration);
+        musicPlayer.LoadSong(level.stream);
         playing = true;
+
 
         if (level.firstBeatOffset != 0) {
             startTimer.WaitTime = offsetDuration;
@@ -66,7 +68,7 @@ public partial class Conductor : Node {
     private void _startSong() {
         GD.Print("Starting level...");
 
-        musicPlayer.Play(level.stream);
+        musicPlayer.Play();
         metronome.Start(level.bpm);
     }
 

@@ -35,6 +35,7 @@ ScoreManager="*uid://ex8sesuxgl40"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/resizable=false
 
 [dotnet]
 
@@ -42,7 +43,7 @@ project/assembly_name="Katztaurant"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_midi/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 

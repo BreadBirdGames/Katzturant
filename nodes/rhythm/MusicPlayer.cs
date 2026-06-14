@@ -12,10 +12,20 @@ public partial class MusicPlayer : Node {
 	[ExportGroup("Internal")]
 	[Export] public AudioStreamPlayer mainPlayer;
 
-	public void Play(AudioStream song) {
+	public void LoadSong(AudioStream song) {
+		ResourceLoader.Load(song.ResourcePath);
+		GD.Load(song.ResourcePath);
+
 		mainPlayer.Stream = song;
-		mainPlayer.VolumeDb = 0f; // Full volume
+		mainPlayer.VolumeDb = -80f; // Silent
 		mainPlayer.Play();
+
+		mainPlayer.Playing = false;
+	}
+
+	public void Play() {
+		mainPlayer.VolumeDb = 0f; // Full volume
+		mainPlayer.Play(0);
 
 		EmitSignal(SignalName.Start);
 	}

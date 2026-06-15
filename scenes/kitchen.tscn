@@ -148,12 +148,12 @@ grow_vertical = 0
 texture = ExtResource("11_vpxcu")
 expand_mode = 1
 
-[node name="ResultsPanel" parent="MainUI" unique_id=125830416 node_paths=PackedStringArray("scoreTracker", "conductor", "kitchen") instance=ExtResource("9_mwmjw")]
+[node name="ResultsPanel" parent="MainUI" unique_id=125830416 node_paths=PackedStringArray("conductor", "kitchen", "scoreTracker") instance=ExtResource("9_mwmjw")]
 visible = false
 layout_mode = 1
-scoreTracker = NodePath("../../ScoreTracker")
 conductor = NodePath("../../Conductor")
 kitchen = NodePath("../..")
+scoreTracker = NodePath("../../ScoreTracker")
 
 [connection signal="animation_finished" from="GamePlayer" to="Conductor" method="_on_game_player_animation_finished"]
 [connection signal="Clicked" from="ButtonCaster" to="Conductor" method="_on_button_caster_clicked"]

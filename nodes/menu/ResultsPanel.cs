@@ -1,67 +1,69 @@
 using Godot;
 
 public partial class ResultsPanel : Control {
-	[Export] public Label result;
-	[Export] public ScoreTracker scoreTracker;
-	[Export] public Conductor conductor;
-	[Export] public Kitchen kitchen;
+    [Export] public Label catastrophicNumLabel;
+    [Export] public Conductor conductor;
 
-	[Export] public Label purrfectNumLabel;
-	[Export] public Label pawesomeNumLabel;
-	[Export] public Label meowNumLabel;
-	[Export] public Label catastrophicNumLabel;
+    private bool finished;
+    [Export] public Kitchen kitchen;
 
-	private bool finished;
+    [Export] public string loadPath;
+    [Export] public Label meowNumLabel;
+    [Export] public Label pawesomeNumLabel;
 
-	public override void _Ready() {
-		base._Ready();
+    [Export] public Label purrfectNumLabel;
+    [Export] public Label result;
+    [Export] public ScoreTracker scoreTracker;
 
-		Hide();
-	}
+    public override void _Ready() {
+        base._Ready();
 
-	private void Finish() {
-		purrfectNumLabel.Text = scoreTracker.purrfectCount.ToString();
-		pawesomeNumLabel.Text = scoreTracker.pawesomeCount.ToString();
-		meowNumLabel.Text = scoreTracker.meowCount.ToString();
-		catastrophicNumLabel.Text = scoreTracker.catastrophicCount.ToString();
+        Hide();
+    }
 
-		Show();
-	}
+    private void Finish() {
+        purrfectNumLabel.Text = scoreTracker.purrfectCount.ToString();
+        pawesomeNumLabel.Text = scoreTracker.pawesomeCount.ToString();
+        meowNumLabel.Text = scoreTracker.meowCount.ToString();
+        catastrophicNumLabel.Text = scoreTracker.catastrophicCount.ToString();
 
-	public void Win() {
-		int scoreNum = scoreTracker.GetScore();
+        Show();
+    }
 
-		result.Text = "Result: " + scoreNum + " points";
+    public void Win() {
+        var scoreNum = scoreTracker.GetScore();
 
-		if (!finished) {
-			Score score = new Score();
-			score.purrfect = scoreTracker.purrfectCount;
-			score.pawesome = scoreTracker.pawesomeCount;
-			score.meow = scoreTracker.meowCount;
-			score.catastrophic = scoreTracker.catastrophicCount;
-			score.score = scoreNum;
-			score.levelUID = ResourceUid.PathToUid(kitchen.level.ResourcePath);
+        result.Text = "Result: " + scoreNum + " points";
 
-			ScoreManager.Instance.SetScore(
-				score
-			);
-			finished = true;
-		}
+        if (!finished) {
+            var score = new Score();
+            score.purrfect = scoreTracker.purrfectCount;
+            score.pawesome = scoreTracker.pawesomeCount;
+            score.meow = scoreTracker.meowCount;
+            score.catastrophic = scoreTracker.catastrophicCount;
+            score.score = scoreNum;
+            score.levelUID = ResourceUid.PathToUid(kitchen.level.ResourcePath);
 
-		Finish();
-	}
+            ScoreManager.Instance.SetScore(
+                score
+            );
+            finished = true;
+        }
 
-	// TODO: Loss condition, counter of successes, less than like 10 lose
-	public void Loose() {
-		result.Text = "Result: you Loose...";
-		Finish();
-	}
+        Finish();
+    }
 
-	public void _on_replay_button_pressed() {
-		kitchen.Replay();
-	}
+    // TODO: Loss condition, counter of successes, less than like 10 lose
+    public void Loose() {
+        result.Text = "Result: you Loose...";
+        Finish();
+    }
 
-	public void _on_return_button_pressed() {
+    public void _on_replay_button_pressed() {
+        kitchen.Replay();
+    }
 
-	}
+    public void _on_return_button_pressed() {
+        LoadingScreen.Instance.LoadScene(loadPath);
+    }
 }

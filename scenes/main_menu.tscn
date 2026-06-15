@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bustlej0tce7r" path="res://scripts/MainMenu.cs" id="1_l6cm7"]
 [ext_resource type="Resource" uid="uid://c2a72h5yc2ndj" path="res://resources/levels/demo.tres" id="2_ekxnf"]
 
-[node name="Main menu" type="Control" unique_id=1948094485]
+[node name="Main menu" type="Control" unique_id=1948094485 node_paths=PackedStringArray("hsLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
+hsLabel = NodePath("CenterContainer/VBoxContainer/HighScoreLabel")
 level = ExtResource("2_ekxnf")
 loadPath = "uid://bt71rbkwh6a8d"
 
@@ -29,6 +30,11 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "START SCREEN"
+
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=48219912]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Highscore: "
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1200310561]
 layout_mode = 2

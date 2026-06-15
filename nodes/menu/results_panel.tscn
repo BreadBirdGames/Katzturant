@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://gebcnvrwq026" path="res://nodes/menu/ResultsPanel.cs" id="1_stu7w"]
 
-[node name="ResultsPanel" type="PanelContainer" unique_id=1063071357 node_paths=PackedStringArray("result", "purrfectNumLabel", "pawesomeNumLabel", "meowNumLabel", "catastrophicNumLabel")]
+[node name="ResultsPanel" type="PanelContainer" unique_id=1063071357 node_paths=PackedStringArray("catastrophicNumLabel", "meowNumLabel", "pawesomeNumLabel", "purrfectNumLabel", "result")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_stu7w")
-result = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Label")
-purrfectNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PurrfectNumber")
-pawesomeNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PawesomeNumber")
-meowNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/MeowNumber")
 catastrophicNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/CatastropheNumber")
+loadPath = "res://scenes/main_menu.tscn"
+meowNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/MeowNumber")
+pawesomeNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PawesomeNumber")
+purrfectNumLabel = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/PurrfectNumber")
+result = NodePath("CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Label")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1529809871]
 layout_mode = 2

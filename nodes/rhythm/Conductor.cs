@@ -1,4 +1,3 @@
-using System.Transactions;
 using Godot;
 
 // The one who takes care of state and intercommunication in the rhythm system
@@ -11,22 +10,22 @@ public partial class Conductor : Node {
 
     private float _play_time;
     private int beat_index;
-    private Level level;
-    public bool playing;
-    public bool started;
-
-    [Export] public float purrfect = 0.1f;
-    [Export] public float pawesome = 0.25f;
-    [Export] public float meow = 0.5f;
-
-    [Export] public Metronome metronome;
 
     [ExportGroup("Internal")]
     [Export] public AnimationPlayer gamePlayer;
+    private Level level;
+    [Export] public float meow = 0.5f;
+
+    [Export] public Metronome metronome;
     [Export] public MusicPlayer musicPlayer;
+    [Export] public float pawesome = 0.25f;
+    public bool playing;
+
+    [Export] public float purrfect = 0.1f;
     [Export] public Rail rail;
     [Export] public ResultsPanel resultsPanel;
     [Export] public ScoreTracker scoreTracker;
+    public bool started;
     [Export] public Timer startTimer;
 
     public override void _Ready() {
@@ -92,16 +91,12 @@ public partial class Conductor : Node {
     }
 
     public void _on_game_player_animation_finished(string anim_name) {
-        if (anim_name == "win_anim") {
-            resultsPanel.Win();
-        }
+        if (anim_name == "win_anim") resultsPanel.Win();
     }
 
     public void _on_metronome_beat(float lastBeat) {
         // Evaluate the current beat before advancing
-        if (beat_index < level.directions.Count) {
-            _evaluateBeat(beat_index);
-        }
+        if (beat_index < level.directions.Count) _evaluateBeat(beat_index);
 
         beat_index++;
 
@@ -126,7 +121,7 @@ public partial class Conductor : Node {
         _hasClick = false;
 
         // Wrong direction
-        if (_clickDir != expectedDir && _clickDir != Direction.DEVSUMBIT) {
+        if (_clickDir != expectedDir) {
             scoreTracker.catastrophicCount++;
             GD.Print("CATASTROPHIC (wrong direction)");
             return;

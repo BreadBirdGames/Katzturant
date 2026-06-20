@@ -15,8 +15,6 @@ public partial class ButtonCaster : Node {
 			EmitSignal(SignalName.Clicked, (int)Direction.LEFT);
 		} else if (@event.IsActionPressed("right")) {
 			EmitSignal(SignalName.Clicked, (int)Direction.RIGHT);
-		} else if (@event.IsActionPressed("dev_submit")) {
-			EmitSignal(SignalName.Clicked, (int)Direction.DEVSUMBIT);
 		}
 	}
 }

@@ -2,12 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://dy5req7ilfg85" path="res://textures/icon.svg" id="1_4fdbr"]
 [ext_resource type="Script" uid="uid://b3jcpd8bieu38" path="res://resources/levels/Level.cs" id="1_qeyka"]
-[ext_resource type="AudioStream" uid="uid://cxwni7xapqsyb" path="res://sound/tracks/It's my life.ogg" id="3_4fdbr"]
+[ext_resource type="AudioStream" uid="uid://cnlctijpquwha" path="res://sound/tracks/killer_queen.ogg" id="3_4fdbr"]
 
 [resource]
 script = ExtResource("1_qeyka")
 name = "Demo"
 icon = ExtResource("1_4fdbr")
 stream = ExtResource("3_4fdbr")
-directions = Array[int]([1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0])
+firstBeatOffset = 0
+directions = Array[int]([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
 metadata/_custom_type_script = "uid://b3jcpd8bieu38"

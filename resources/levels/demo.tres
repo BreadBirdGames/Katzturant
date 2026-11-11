@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("1_qeyka")
-name = "Demo"
-icon = ExtResource("1_4fdbr")
-stream = ExtResource("3_4fdbr")
+directions = Array[int]([0, 0, 1, 2, 3, 4, 2, 3, 4, 1, 2, 3, 4])
 firstBeatOffset = 0
-directions = Array[int]([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+icon = ExtResource("1_4fdbr")
+name = "Demo"
+stream = ExtResource("3_4fdbr")
 metadata/_custom_type_script = "uid://b3jcpd8bieu38"

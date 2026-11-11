@@ -65,12 +65,12 @@ libraries/ = SubResource("AnimationLibrary_umms5")
 [node name="Metronome" parent="." unique_id=1138057391 node_paths=PackedStringArray("conductor") instance=ExtResource("2_vpxcu")]
 conductor = NodePath("../Conductor")
 
-[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("metronome", "gamePlayer", "musicPlayer", "rail", "resultsPanel", "scoreTracker") instance=ExtResource("3_k1jr4")]
-purrfect = 0.2
-pawesome = 0.35
-metronome = NodePath("../Metronome")
+[node name="Conductor" parent="." unique_id=1732404170 node_paths=PackedStringArray("gamePlayer", "metronome", "musicPlayer", "rail", "resultsPanel", "scoreTracker") instance=ExtResource("3_k1jr4")]
 gamePlayer = NodePath("../GamePlayer")
+metronome = NodePath("../Metronome")
 musicPlayer = NodePath("../MusicPlayer")
+pawesome = 0.35
+purrfect = 0.2
 rail = NodePath("../MainUI/Rail")
 resultsPanel = NodePath("../MainUI/ResultsPanel")
 scoreTracker = NodePath("../ScoreTracker")

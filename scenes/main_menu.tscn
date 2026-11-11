@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bustlej0tce7r" path="res://scripts/MainMenu.cs" id="1_l6cm7"]
 [ext_resource type="Resource" uid="uid://c2a72h5yc2ndj" path="res://resources/levels/demo.tres" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://cxea7b3qa6v0x" path="res://nodes/cat.tscn" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://bh46edqek7g07" path="res://textures/counter.png" id="3_wu84c"]
+[ext_resource type="Texture2D" uid="uid://dpjupdu1c8tny" path="res://textures/oven_open.png" id="4_8ln24"]
 
 [node name="Main menu" type="Control" unique_id=1948094485 node_paths=PackedStringArray("hsLabel")]
 layout_mode = 3
@@ -15,11 +18,57 @@ hsLabel = NodePath("CenterContainer/VBoxContainer/HighScoreLabel")
 level = ExtResource("2_ekxnf")
 loadPath = "uid://bt71rbkwh6a8d"
 
+[node name="Cat" parent="." unique_id=1463620160 node_paths=PackedStringArray("conductor") instance=ExtResource("3_8ln24")]
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -550.0
+offset_right = 412.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 0
+conductor = NodePath("")
+
+[node name="Counter" type="TextureRect" parent="." unique_id=1956080243]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -150.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_wu84c")
+expand_mode = 3
+
+[node name="Oven" type="TextureRect" parent="." unique_id=202737756]
+custom_minimum_size = Vector2(337, 335)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -337.0
+offset_top = -335.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_8ln24")
+expand_mode = 1
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1894270674]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -148.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -29,7 +78,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1884543903]
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
-text = "START SCREEN"
+text = "Katzturant"
 
 [node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=48219912]
 layout_mode = 2
